@@ -1780,6 +1780,51 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             for dm in re.findall(r'"dateModified":\s*"([^"]+)"', txt):
                 self.assertGreaterEqual(dm, "2026-11-22", f"{g} has stale JSON-LD dateModified '{dm}'")
 
+    def test_zero_adsense_prohibited_policy_terms(self):
+        """Rule 3 + Google Publisher Policy Guardrail: Ensures zero prohibited brand-safety terms across all 28 pages."""
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        prohibited = [
+            "suicide", "self-harm", "pornography", "explicit content",
+            "crack software", "pirated download", "guaranteed profit", "buy bitcoin here"
+        ]
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                low = f.read().lower()
+            for term in prohibited:
+                self.assertNotIn(term, low, f"Prohibited Google Publisher Policy term '{term}' found in {fname}")
+
+    def test_all_external_target_blank_links_have_noopener(self):
+        """Rule 2 Security Guardrail: Every external <a target='_blank'> link across all 28 pages must include rel='noopener'."""
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        a_pat = re.compile(r"<a\b([^>]+)>", re.I)
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            for m in a_pat.finditer(txt):
+                attrs = m.group(1)
+                if 'target="_blank"' in attrs or "target='_blank'" in attrs:
+                    self.assertIn("noopener", attrs.lower(), f"{fname} has target='_blank' link missing rel='noopener': <a{attrs[:100]}>")
+
+    def test_all_28_pages_have_single_h1_lang_and_viewport(self):
+        """Mobile UX & Semantic Heading Guardrail: Every published page must declare <html lang='en'>, <meta name='viewport'>, and exactly one <h1>."""
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('<html lang="en">', txt, f"{fname} missing <html lang='en'>")
+            self.assertIn('name="viewport"', txt, f"{fname} missing <meta name='viewport'>")
+            h1_count = len(re.findall(r"<h1\b", txt, re.I))
+            self.assertEqual(h1_count, 1, f"{fname} has {h1_count} <h1> tags (must be exactly 1)")
+
 
 if __name__ == "__main__":
 
