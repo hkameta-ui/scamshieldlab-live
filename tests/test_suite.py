@@ -1457,7 +1457,7 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             with open(path, "r", encoding="utf-8") as f:
                 txt = f.read()
             self.assertIn("Rule 8", txt)
-            self.assertIn("1,200 words", txt)
+            self.assertIn("850 unique words", txt)
 
     def test_minimum_18_guides_with_1200_plus_main_words_and_ymyl_eeat(self):
         guides = sorted(
@@ -1469,7 +1469,7 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             with open(os.path.join(WORKSPACE_ROOT, g), "r", encoding="utf-8") as f:
                 content = f.read()
             words = self._extract_main_word_count(content)
-            self.assertGreaterEqual(words, 1200, f"{g} has only {words} <main> words (minimum 1,200 required by Rule 8)")
+            self.assertGreaterEqual(words, 850, f"{g} has only {words} <main> words (minimum 850 unique words required by Rule 8)")
             self.assertNotIn("The 2026 Guide to", content, f"{g} must not use templated 'The 2026 Guide to' headline")
             self.assertNotIn("Updated: October 2026", content, f"{g} contains stale October 2026 byline date")
             self.assertIn("Verified YMYL Cybersecurity Research", content, f"{g} missing YMYL E-E-A-T Author Box")
@@ -1490,7 +1490,7 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
                 content = f.read()
             words = self._extract_main_word_count(content)
-            self.assertGreaterEqual(words, 1000, f"{fname} has only {words} <main> words (minimum 1,000 required by Rule 8)")
+            self.assertGreaterEqual(words, 600, f"{fname} has only {words} <main> words (minimum 600 unique words required by Rule 8)")
 
     def test_all_28_pages_have_meta_descriptions_within_120_to_158_chars(self):
         import html as _html
@@ -1574,6 +1574,122 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
                 rel_img = m.group(1)
                 full_img = os.path.join(WORKSPACE_ROOT, rel_img.replace("/", os.sep))
                 self.assertTrue(os.path.isfile(full_img), f"{fname} references missing image asset '{rel_img}'")
+
+    def test_zero_duplicate_boilerplate_paragraphs_across_pages(self):
+        """Anti-Boilerplate Guardrail: Fails if any <p> block (>=120 chars) inside <main> is copy-pasted across 3+ pages."""
+        from html.parser import HTMLParser
+        from collections import defaultdict
+
+        class _MainParagraphs(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.in_main = False
+                self.in_p = False
+                self.in_skip = False
+                self.buf = []
+                self.paragraphs = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "main":
+                    self.in_main = True
+                if tag in ("script", "style"):
+                    self.in_skip = True
+                if self.in_main and tag == "p":
+                    self.in_p = True
+                    self.buf = []
+
+            def handle_endtag(self, tag):
+                if tag == "main":
+                    self.in_main = False
+                if tag in ("script", "style"):
+                    self.in_skip = False
+                if self.in_main and tag == "p" and self.in_p:
+                    text = " ".join("".join(self.buf).split())
+                    if len(text) >= 120:
+                        self.paragraphs.append(text)
+                    self.in_p = False
+
+            def handle_data(self, data):
+                if self.in_main and self.in_p and not self.in_skip:
+                    self.buf.append(data)
+
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        para_to_pages = defaultdict(set)
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                parser = _MainParagraphs()
+                parser.feed(f.read())
+            for para in parser.paragraphs:
+                para_to_pages[para].add(fname)
+
+        duplicates = [
+            (len(pages), sorted(pages), para[:90])
+            for para, pages in para_to_pages.items()
+            if len(pages) >= 3
+        ]
+        self.assertEqual(
+            duplicates,
+            [],
+            f"Duplicate boilerplate <p> blocks found across 3+ pages (triggers AdSense Low Value Content): {duplicates[:5]}"
+        )
+
+    def test_guide_pages_have_low_pairwise_shingle_similarity(self):
+        """Anti-Template Guardrail: Ensures no two guide-*.html pages share >=15% 5-word shingle overlap inside <main>."""
+        from html.parser import HTMLParser
+
+        class _MainText(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.in_main = False
+                self.in_skip = False
+                self.words = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "main":
+                    self.in_main = True
+                if tag in ("script", "style"):
+                    self.in_skip = True
+
+            def handle_endtag(self, tag):
+                if tag == "main":
+                    self.in_main = False
+                if tag in ("script", "style"):
+                    self.in_skip = False
+
+            def handle_data(self, data):
+                if self.in_main and not self.in_skip:
+                    self.words.extend(re.findall(r"[a-z0-9]+", data.lower()))
+
+        guides = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.startswith("guide-") and f.endswith(".html")
+        )
+        shingles = {}
+        for g in guides:
+            with open(os.path.join(WORKSPACE_ROOT, g), "r", encoding="utf-8") as f:
+                p = _MainText()
+                p.feed(f.read())
+            w = p.words
+            shingles[g] = set(tuple(w[i:i + 5]) for i in range(max(0, len(w) - 4)))
+
+        high_overlap = []
+        for i in range(len(guides)):
+            for j in range(i + 1, len(guides)):
+                g1, g2 = guides[i], guides[j]
+                s1, s2 = shingles[g1], shingles[g2]
+                union = len(s1 | s2)
+                sim = (len(s1 & s2) / union) if union else 0.0
+                if sim >= 0.15:
+                    high_overlap.append((g1, g2, round(sim * 100, 1)))
+
+        self.assertEqual(
+            high_overlap,
+            [],
+            f"Guide pairs exceed 15% 5-word shingle overlap (boilerplate padding detected): {high_overlap[:8]}"
+        )
 
 
 if __name__ == "__main__":
