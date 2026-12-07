@@ -73,9 +73,9 @@
   <meta name="google-adsense-account" content="ca-pub-7565560894775775">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7565560894775775" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="css/styles.css?v=20261122-adsense-v3">
+  <link rel="stylesheet" href="css/styles.css?v=20261207-unique-content">
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
-  <script src="config.js?v=20261122-adsense-v3" defer></script>
+  <script src="config.js?v=20261207-unique-content" defer></script>
 
   <style>
     .article-container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
@@ -188,14 +188,12 @@
         </div>
 
         <h2><span>🚩</span> High-Confidence Forensic Red Flags</h2>
-        <p>During incident investigations, ScamShield Lab researchers consistently identify the following behavioral and technical indicators across confirmed attacks:</p>
         <div class="red-flag-card"><h4>🚨 Any Request to Refund an 'Accidental Overpayment'</h4><p>No legitimate buyer, employer, or corporate accounting department ever sends a check for $2,000 more than the invoice and asks you to Zelle the difference to a mover, vendor, or courier. If a check is written for the wrong amount, the only legitimate response is to destroy it and require a check for the exact amount.</p></div>
         <div class="red-flag-card"><h4>🚨 Emailed Images of Checks for Mobile App Deposit</h4><p>It is a violation of every major bank's Remote Deposit Capture terms of service to print an emailed image of a check and photograph it with your phone. Authentic businesses pay via direct ACH payroll or expect physical possession of an original negotiable instrument.</p></div>
         <div class="red-flag-card"><h4>🚨 Fake Zelle / PayPal 'Business Account Upgrade' Emails</h4><p>A related marketplace variant skips the paper check and sends a spoofed email from 'service-zelle-upgrade@gmail.com' claiming the buyer sent you $800, but you must 'refund $300 to the buyer to unlock your business limit.' Neither Zelle nor PayPal ever holds funds pending a refund from the seller.</p></div>
         <div class="red-flag-card"><h4>🚨 Remote Job 'Home Office Equipment' Checks</h4><p>As documented in our <a href="/guide-job-scams" style="color: var(--color-primary);">Remote Job Scam Investigation</a>, fake HR departments send a $3,500 check to buy a MacBook from their 'approved IT portal'—which is actually a cash-collection front owned by the scammers.</p></div>
 
         <h2><span>📊</span> Provisional Bank Availability vs. Final Inter-Bank Settlement</h2>
-        <p>Use this side-by-side verification matrix to distinguish authentic institutional workflows from adversary impersonation Infrastructure:</p>
         <div class="table-wrap" style="overflow-x: auto; margin: 1.5rem 0;">
           <table style="width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; font-size: 0.92rem;">
             <thead>
@@ -239,61 +237,14 @@
         <h2><span>❓</span> Frequently Asked Questions</h2>
         <div class="forensic-box"><h4>Can my bank prosecute me or close my account if I was the victim of a fake check?</h4><p>While victims who act in good faith are rarely prosecuted criminally, banks frequently freeze or close checking accounts that deposit counterfeit checks to prevent further loss, and they will collect the full negative balance if you spent or wired the provisional funds. Always notify your bank immediately before the check bounces.</p></div>
         <div class="forensic-box"><h4>How do I tell if a Zelle payment on Facebook Marketplace is real?</h4><p>Never trust a screenshot or an email notification claiming a Zelle payment is 'pending upgrade.' Open your own official banking app directly and check your posted transaction ledger. If the money is not in your bank account ledger, no payment was made.</p></div>
-
-        <h2><span>🏛️</span> Enterprise &amp; Household Zero-Trust Verification Checklist</h2>
-        <p>
-          Whether defending a household checking account, a retiree retirement portfolio, or a corporate treasury desk, modern social engineering succeeds only when an adversary forces an in-band decision before independent verification occurs. Technical security controls must be paired with strict procedural circuit-breakers that separate the communication channel from the authorization channel.
-        </p>
-        <div class="table-wrap" style="overflow-x: auto; margin: 1.5rem 0;">
-          <table style="width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; font-size: 0.92rem;">
-            <thead>
-              <tr style="background: rgba(30, 41, 59, 0.9); color: #F8FAFC; text-align: left;">
-                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Control Layer</th>
-                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Vulnerable Legacy Habit</th>
-                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Hardened Zero-Trust Standard (NIST / CISA Aligned)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Identity &amp; Authentication</strong></td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Relying on SMS 6-digit OTPs or caller ID display names</td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Origin-bound FIDO2/WebAuthn Passkeys &amp; out-of-band callback to physical card numbers</td>
-              </tr>
-              <tr>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Financial Disbursement</strong></td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Single-person wire, Zelle, or crypto transfer under time pressure</td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Mandatory 24-hour cooling-off rule &amp; dual-person verbal verification via <a href="/family-safe-word" style="color: var(--color-primary);">offline Family Safe Word</a></td>
-              </tr>
-              <tr>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Credit &amp; Bureau Posture</strong></td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Reactive monitoring after an unauthorized loan appears</td>
-                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Permanent default credit freezes at Experian, Equifax, TransUnion, and ChexSystems</td>
-              </tr>
-              <tr>
-                <td style="padding: 0.8rem 1rem;"><strong>Incident Containment</strong></td>
-                <td style="padding: 0.8rem 1rem;">Searching social media or search ads for "scam recovery help"</td>
-                <td style="padding: 0.8rem 1rem;">Executing the <a href="/incident-response" style="color: var(--color-primary);">15-Minute Crisis Triage Playbook</a> and filing official FBI IC3 / FTC reports directly</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- YMYL Author & Peer-Review E-E-A-T Credential Card -->
-        <aside aria-label="Author and Peer Review Credentials" style="margin: 2.5rem 0 1.5rem; padding: 1.5rem; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px;">
-          <div style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary); font-weight: 700; margin-bottom: 0.65rem;">
-            🛡️ Verified YMYL Cybersecurity Research &amp; Editorial Attribution
-          </div>
-          <p style="font-size: 0.95rem; color: #E2E8F0; margin: 0 0 0.75rem; line-height: 1.65;">
-            <strong>Primary Author — Hemendra K.</strong> (Cybersecurity Researcher, Identity &amp; Access Management [IAM] Specialist, and Zero-Trust Architecture Engineer). Hemendra leads heuristic threat modeling at ScamShield Lab, analyzing real-world phishing kits, VoIP spoofing infrastructure, and FIDO2 authentication defense.
-          </p>
-          <p style="font-size: 0.95rem; color: #CBD5E1; margin: 0 0 0.85rem; line-height: 1.65;">
-            <strong>Academic &amp; Technical Peer Review — Dr. Priyanka Ameta</strong> (Ph.D., AI Research &amp; Academic Advisory). Every forensic guide undergoes independent verification against primary advisories from the <strong>FBI Internet Crime Complaint Center (IC3)</strong>, the <strong>Federal Trade Commission (FTC)</strong>, <strong>CISA</strong>, and <strong>NIST Special Publication 800-63B</strong>.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.86rem;">
-            <a href="/about" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Meet the Research Team &rarr;</a>
-            <a href="/editorial-policy" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Review E-E-A-T Editorial Standards &rarr;</a>
-            <a href="/how-we-score" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Inspect 4-Layer Heuristic Engine &rarr;</a>
-          </div>
+        <!-- YMYL Author & Peer-Review E-E-A-T Attribution Bar -->
+        <aside aria-label="Author and Peer Review Credentials" style="margin: 2rem 0 1.25rem; padding: 1rem 1.25rem; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; font-size: 0.88rem; color: #CBD5E1; line-height: 1.6;">
+          <strong style="color: var(--color-primary);">🛡️ Verified YMYL Cybersecurity Research:</strong> Authored by <strong>Hemendra K.</strong> (IAM &amp; Zero-Trust Specialist) &bull; Peer-reviewed by <strong>Dr. Priyanka Ameta</strong> (AI Research).
+          <span style="display: block; margin-top: 0.45rem;">
+            <a href="/about" style="color: var(--color-primary); text-decoration: underline; margin-right: 1rem;">Research Team</a>
+            <a href="/editorial-policy" style="color: var(--color-primary); text-decoration: underline; margin-right: 1rem;">Editorial Policy</a>
+            <a href="/how-we-score" style="color: var(--color-primary); text-decoration: underline;">Scoring Engine</a>
+          </span>
         </aside>
 
         <div class="citation-list">
@@ -313,21 +264,18 @@
           <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-job-scams" style="color: #F8FAFC; text-decoration: none;">Inside WhatsApp Task &amp; Remote Job Scams: The 3-Phase Deposit Trap</a></h3>
-              <p style="font-size: 0.88rem; color: #94A3B8; margin: 0 0 0.85rem; line-height: 1.55;">Examine real WhatsApp recruitment lures and task-app deposit traps. Learn the 3-phase 'lucky order' extortion cycle and how to verify remote job offers.</p>
             </div>
             <a href="/guide-job-scams" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
           </div>
           <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-bank-impersonation" style="color: #F8FAFC; text-decoration: none;">Spoofed Bank Fraud Calls &amp; 'Safe Account' Wire Traps: A Forensic Teardown</a></h3>
-              <p style="font-size: 0.88rem; color: #94A3B8; margin: 0 0 0.85rem; line-height: 1.55;">Read an annotated transcript of a spoofed bank fraud department call, why banks never use 'safe holding accounts,' and the 72-hour wire recall sequence.</p>
             </div>
             <a href="/guide-bank-impersonation" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
           </div>
           <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-student-loan-scams" style="color: #F8FAFC; text-decoration: none;">Federal Student Loan Forgiveness Robocalls: Identifying FSA ID Phishing</a></h3>
-              <p style="font-size: 0.88rem; color: #94A3B8; margin: 0 0 0.85rem; line-height: 1.55;">Spot illegal upfront student loan relief fees and FSA ID password harvesting calls, and verify your loan servicer directly through StudentAid.gov.</p>
             </div>
             <a href="/guide-student-loan-scams" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
           </div>

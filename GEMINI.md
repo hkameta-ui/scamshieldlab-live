@@ -120,9 +120,9 @@ Every feature, guide, tool, and optimization must actively advance our two inter
 ---
 
 ## 📰 Rule 8: AdSense High-Value Editorial Depth & YMYL E-E-A-T Mandate
-1. **Editorial Inventory & Word-Count Minimums**:
-   - The platform must maintain at least **18 comprehensive investigative guides** (`guide-*.html`), each containing a minimum of **1,200 words** inside `<main>`.
-   - Every interactive tool and editorial trust page (`family-safe-word.html`, `quiz.html`, `incident-response.html`, `how-we-score.html`, `about.html`, `contact.html`, `editorial-policy.html`) must contain a minimum of **1,000 words** inside `<main>`.
+1. **Editorial Inventory & 100% Unique Word-Count Minimums**:
+   - The platform must maintain at least **18 comprehensive investigative guides** (`guide-*.html`), each containing a minimum of **850 unique words** inside `<main>` with **zero duplicated boilerplate paragraphs** ($\ge 120$ chars repeated across 3+ pages) and **$< 15\%$ pairwise 5-word shingle overlap** between any two guides.
+   - Every interactive tool and editorial trust page (`family-safe-word.html`, `quiz.html`, `incident-response.html`, `how-we-score.html`, `about.html`, `contact.html`, `editorial-policy.html`) must contain a minimum of **600 unique words** inside `<main>`.
 2. **Non-Templated Headlines & Meta Description Bounds**:
    - Article titles (`<title>`, `<h1>`) must use distinct, investigative headlines; repetitive boilerplate prefixes such as `"The 2026 Guide to..."` are strictly prohibited.
    - Every published page's `<meta name="description">` must be unique and strictly between **120 and 158 characters** (preventing Google/Bing SEO truncation warnings).
