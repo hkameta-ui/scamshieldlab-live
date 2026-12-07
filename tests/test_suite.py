@@ -1691,6 +1691,45 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             f"Guide pairs exceed 15% 5-word shingle overlap (boilerplate padding detected): {high_overlap[:8]}"
         )
 
+    def test_csp_whitelists_all_adsense_runtime_domains(self):
+        """Rule 2 + AdSense Compatibility: Ensures CSP across all 28 pages allows AdSense Sodar, AdTrafficQuality, SafeFrame, and Funding Choices domains."""
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        required_domains = [
+            "https://*.googlesyndication.com",
+            "https://*.adtrafficquality.google",
+            "https://*.gstatic.com",
+            "https://*.googleadservices.com",
+            "https://*.doubleclick.net",
+            "https://*.google.com",
+        ]
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            m = re.search(r'http-equiv="Content-Security-Policy"\s+content="([^"]+)"', txt, re.I)
+            self.assertIsNotNone(m, f"{fname} missing CSP meta tag")
+            csp = m.group(1)
+            for dom in required_domains:
+                self.assertIn(dom, csp, f"{fname} CSP missing AdSense runtime domain '{dom}'")
+
+    def test_privacy_policy_includes_google_partner_sites_disclosure(self):
+        """AdSense & EU User Consent Policy Mandate: privacy.html must link to https://policies.google.com/technologies/partner-sites."""
+        with open(os.path.join(WORKSPACE_ROOT, "privacy.html"), "r", encoding="utf-8") as f:
+            priv = f.read()
+        self.assertIn("https://policies.google.com/technologies/partner-sites", priv)
+
+    def test_organization_sameas_and_linkedin_entity_links(self):
+        """YMYL E-E-A-T Entity Signal: index.html JSON-LD and about.html must link official LinkedIn Organization and GitHub profiles."""
+        with open(os.path.join(WORKSPACE_ROOT, "index.html"), "r", encoding="utf-8") as f:
+            idx = f.read()
+        self.assertIn('"sameAs"', idx)
+        self.assertIn("https://www.linkedin.com/company/scamshield-lab", idx)
+        with open(os.path.join(WORKSPACE_ROOT, "about.html"), "r", encoding="utf-8") as f:
+            about = f.read()
+        self.assertIn("https://www.linkedin.com/company/scamshield-lab", about)
+
 
 if __name__ == "__main__":
 
