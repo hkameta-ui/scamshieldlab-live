@@ -1730,6 +1730,56 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             about = f.read()
         self.assertIn("https://www.linkedin.com/company/scamshield-lab", about)
 
+    def test_all_jsonld_structured_data_blocks_parse_cleanly(self):
+        """Analyst Audit Guardrail: Validates every JSON-LD structured data script across all 28 pages parses with zero syntax errors."""
+        import json as _json
+        html_files = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.endswith(".html") and f not in self.SKIP_FILES
+        )
+        block_count = 0
+        for fname in html_files:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            for idx, m in enumerate(re.finditer(r'<script\s+type="application/ld\+json">(.*?)</script>', txt, re.S | re.I), 1):
+                block_count += 1
+                try:
+                    _json.loads(m.group(1))
+                except Exception as exc:
+                    self.fail(f"{fname} JSON-LD block #{idx} failed to parse: {exc}")
+        self.assertGreaterEqual(block_count, 24, "Expected at least 24 JSON-LD structured data blocks")
+
+    def test_index_footer_links_all_18_guides(self):
+        """Internal Crawl Equity Guardrail: Ensures every guide-*.html page is linked in index.html <footer>."""
+        with open(os.path.join(WORKSPACE_ROOT, "index.html"), "r", encoding="utf-8") as f:
+            idx_txt = f.read()
+        footer_txt = idx_txt[idx_txt.find("<footer"):]
+        guides = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.startswith("guide-") and f.endswith(".html")
+        )
+        for g in guides:
+            slug = "/" + g[:-5]
+            self.assertIn(f'href="{slug}"', footer_txt, f"Guide '{slug}' is missing from index.html <footer>")
+
+    def test_all_guides_use_unique_og_images_and_fresh_jsonld_dates(self):
+        """Social & Freshness Guardrail: Ensures no guide reuses hero.jpg/hero.webp in og:image/twitter:image or keeps stale pre-Nov 2026 dateModified."""
+        guides = sorted(
+            f for f in os.listdir(WORKSPACE_ROOT)
+            if f.startswith("guide-") and f.endswith(".html")
+        )
+        for g in guides:
+            with open(os.path.join(WORKSPACE_ROOT, g), "r", encoding="utf-8") as f:
+                txt = f.read()
+            og = re.search(r'property="og:image"\s+content="([^"]+)"', txt)
+            tw = re.search(r'name="twitter:image"\s+content="([^"]+)"', txt)
+            self.assertIsNotNone(og, f"{g} missing og:image")
+            self.assertFalse(og.group(1).endswith(("hero.jpg", "hero.webp")), f"{g} og:image reuses generic hero image: {og.group(1)}")
+            if tw:
+                self.assertFalse(tw.group(1).endswith(("hero.jpg", "hero.webp")), f"{g} twitter:image reuses generic hero image: {tw.group(1)}")
+            for dm in re.findall(r'"dateModified":\s*"([^"]+)"', txt):
+                self.assertGreaterEqual(dm, "2026-11-22", f"{g} has stale JSON-LD dateModified '{dm}'")
+
 
 if __name__ == "__main__":
 
