@@ -86,9 +86,11 @@ Every feature, guide, tool, and optimization must actively advance our two inter
    - All feature work, UI enhancements, and refactoring MUST be carried out on dedicated feature branches (e.g., `feature/...`).
 2. **Mandatory Automated Verification**:
    - All changes must pass unit and validation tests (syntax, layout, heuristics, and responsiveness) before any merge proposal.
-3. **Strict Explicit Approval Gate Before Merge & Upload**:
+3. **Mandatory Local Preview Verification Before Merge**:
+   - Before requesting merge approval, Antigravity MUST ALWAYS ensure the local preview server (`python tests/local_server.py`) is running on port `5050` (`http://localhost:5050/`) and provide the exact local preview URLs so the user can visually verify every change locally first.
+4. **Strict Explicit Approval Gate Before Merge & Upload**:
    - Antigravity MUST NEVER automatically merge feature branches into `main` or push to production remote.
-   - Antigravity must present test outcomes, verify readiness, and wait for the user to explicitly say "go" / "approved" before merging to `main` and uploading to remote.
+   - Antigravity must present test outcomes, confirm the local preview server is live on `http://localhost:5050/`, and wait for the user to verify locally and explicitly say "go" / "approved" before merging to `main` and uploading to remote.
 
 ---
 
@@ -113,7 +115,7 @@ Every feature, guide, tool, and optimization must actively advance our two inter
    - Antigravity MUST NEVER launch servers, bind sockets, or run preview services on port `8080`.
 2. **Designated Local Port**:
    - The primary local preview port for ScamShield AI is **`5050`** (fallback: `5055`).
-   - Default local server command: `python -m http.server 5050`.
+   - Default local server command: `python tests/local_server.py` (serves extensionless production routes on port `5050`; fallback: `python -m http.server 5050`).
 3. **Local Deployment URLs**:
    - Primary: `http://localhost:5050/`
 
