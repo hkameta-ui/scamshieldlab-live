@@ -12,6 +12,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   initTicker();
   initAnalyzer();
+  initUrlInspector();
+  initGuidesFilter();
   initThreatRadar();
   initQuiz();
   initIncidentPlaybook();
@@ -42,31 +44,31 @@ function initTicker() {
       source: "FBI IC3 ADVISORY",
       text: "Synthetic voice cloning targeting family emergencies surges 310%",
       linkText: "Open Safe Word Kit →",
-      linkUrl: "family-safe-word.html"
+      linkUrl: "/family-safe-word"
     },
     {
       source: "ZERO-TRUST PRIVACY",
       text: "ScamShield Lab heuristic analyzer operates 100% in-browser with zero data retention",
       linkText: "View Privacy Matrix →",
-      linkUrl: "how-we-score.html#privacy-matrix"
+      linkUrl: "/how-we-score#privacy-matrix"
     },
     {
       source: "CISA BULLETIN",
       text: "Reverse-proxy AiTM phishing kits actively intercepting session tokens and SMS 2FA",
       linkText: "Read Passkey Guide →",
-      linkUrl: "guide-phishing.html"
+      linkUrl: "/guide-phishing"
     },
     {
       source: "FINCEN WARNING",
       text: "Transnational syndicates deploying LLM bots for automated Pig Butchering investment traps",
       linkText: "Dissect Attack Lifecycle →",
-      linkUrl: "guide-pig-butchering.html"
+      linkUrl: "/guide-pig-butchering"
     },
     {
       source: "USPIS ADVISORY",
       text: "Nationwide package redelivery and toll authority smishing waves harvesting payment cards",
       linkText: "Inspect Red Flags →",
-      linkUrl: "guide-delivery-scams.html"
+      linkUrl: "/guide-delivery-scams"
     },
     {
       source: "HEURISTIC SCANNER",
@@ -1577,3 +1579,451 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* ==========================================================================
+   Client-Side Suspicious URL & Lookalike Domain Inspector (Zero Network Calls)
+   ========================================================================== */
+function defangUrl(raw) {
+  return String(raw || "")
+    .replace(/^https?:\/\//i, m => m.toLowerCase().replace("http", "hxxp"))
+    .replace(/\./g, "[.]");
+}
+
+function inspectSuspiciousUrl(rawInput) {
+  const input = String(rawInput || "").trim();
+  const findings = [];
+  let score = 0;
+
+  if (!input) {
+    return null;
+  }
+
+  const lowerRaw = input.toLowerCase();
+  let audience = "Personal & Enterprise (Shared Vector)";
+
+  // 1. Dangerous non-HTTP schemes
+  if (/^(javascript|data|vbscript|file):/i.test(lowerRaw)) {
+    score += 65;
+    findings.push({
+      severity: "CRITICAL",
+      title: "Dangerous Executable / Data URI Scheme",
+      description: "This link uses a non-web URI scheme (such as javascript: or data:) capable of executing arbitrary code or rendering spoofed login forms locally in the browser."
+    });
+  }
+
+  // Normalize missing protocol so URL() can parse structural components locally
+  const normalized = /^[a-z][a-z0-9+.-]*:\/\//i.test(input) ? input : "https://" + input;
+  let parsed = null;
+  try {
+    parsed = new URL(normalized);
+  } catch (e) {
+    return {
+      score: 60,
+      riskLevel: "MALFORMED / OBFUSCATED URL",
+      riskColor: "var(--color-warning)",
+      defanged: defangUrl(input),
+      protocol: "Unparseable",
+      hostname: "Invalid Hostname",
+      tld: "N/A",
+      subdomainDepth: 0,
+      audience,
+      findings: [{
+        severity: "HIGH",
+        title: "Malformed or Heavily Obfuscated Link Structure",
+        description: "The URL could not be parsed cleanly as a standard web address. Attackers frequently insert invisible whitespace, control characters, or malformed syntax to bypass link filters."
+      }]
+    };
+  }
+
+  const protocol = parsed.protocol.replace(":", "").toLowerCase();
+  const hostname = parsed.hostname.toLowerCase();
+  const hostLabels = hostname.split(".").filter(Boolean);
+  const tld = hostLabels.length >= 2 ? "." + hostLabels[hostLabels.length - 1] : "N/A";
+  const registeredDomain = hostLabels.length >= 2 ? hostLabels.slice(-2).join(".") : hostname;
+  const subdomainDepth = Math.max(0, hostLabels.length - 2);
+  const fullPathQuery = (parsed.pathname + parsed.search + parsed.hash).toLowerCase();
+
+  // 2. Credential injection (@ symbol before host)
+  if (parsed.username || parsed.password || /@/.test(input.split("/")[2] || "")) {
+    score += 48;
+    findings.push({
+      severity: "CRITICAL",
+      title: "Authority Spoofing via '@' Credential Injection",
+      description: `The URL uses an '@' symbol to disguise the true destination. Browsers ignore everything before '@' (often a trusted brand like chase.com) and actually navigate to "${hostname}".`
+    });
+  }
+
+  // 3. Punycode / IDN Homoglyph attack
+  if (hostname.includes("xn--") || /[^\x00-\x7F]/.test(input)) {
+    score += 45;
+    findings.push({
+      severity: "CRITICAL",
+      title: "Punycode / Internationalized Domain (IDN) Homoglyph Risk",
+      description: `Hostname "${hostname}" contains Punycode ("xn--") or non-ASCII characters frequently used to visually imitate trusted Latin-alphabet brand domains.`
+    });
+  }
+
+  // 4. Raw IPv4 / IPv6 host
+  const isIPv4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname);
+  const isIPv6 = hostname.startsWith("[") && hostname.endsWith("]");
+  if (isIPv4 || isIPv6) {
+    score += 42;
+    findings.push({
+      severity: "CRITICAL",
+      title: "Direct IP Address Host (No Registered Brand Domain)",
+      description: `Legitimate consumer banks, parcel carriers, and enterprise SaaS portals do not serve customer login pages from raw IP addresses ("${hostname}").`
+    });
+  }
+
+  // 5. Brand impersonation / combo-squatting & subdomain spoofing
+  const protectedBrands = [
+    { token: "microsoftonline", official: ["microsoftonline.com"], track: "Enterprise & Workplace" },
+    { token: "microsoft", official: ["microsoft.com", "microsoftonline.com", "live.com", "office.com"], track: "Enterprise & Workplace" },
+    { token: "office365", official: ["office.com", "office365.com", "microsoft.com"], track: "Enterprise & Workplace" },
+    { token: "docusign", official: ["docusign.com", "docusign.net"], track: "Enterprise & Workplace" },
+    { token: "okta", official: ["okta.com"], track: "Enterprise & Workplace" },
+    { token: "slack", official: ["slack.com"], track: "Enterprise & Workplace" },
+    { token: "zoom", official: ["zoom.us", "zoom.com"], track: "Enterprise & Workplace" },
+    { token: "dropbox", official: ["dropbox.com"], track: "Enterprise & Workplace" },
+    { token: "google", official: ["google.com", "googleapis.com", "googleusercontent.com"], track: "Personal & Enterprise (Shared Vector)" },
+    { token: "paypal", official: ["paypal.com"], track: "Personal & Family" },
+    { token: "chase", official: ["chase.com", "jpmorganchase.com"], track: "Personal & Family" },
+    { token: "bankofamerica", official: ["bankofamerica.com"], track: "Personal & Family" },
+    { token: "wellsfargo", official: ["wellsfargo.com"], track: "Personal & Family" },
+    { token: "citibank", official: ["citi.com", "citibank.com"], track: "Personal & Family" },
+    { token: "usps", official: ["usps.com"], track: "Personal & Family" },
+    { token: "fedex", official: ["fedex.com"], track: "Personal & Enterprise (Shared Vector)" },
+    { token: "ups", official: ["ups.com"], track: "Personal & Enterprise (Shared Vector)" },
+    { token: "dhl", official: ["dhl.com"], track: "Personal & Enterprise (Shared Vector)" },
+    { token: "sunpass", official: ["sunpass.com"], track: "Personal & Family" },
+    { token: "ezpass", official: ["e-zpassny.com", "ezpassnj.com", "ezpassmd.com", "ezpassma.com", "ezpassva.com"], track: "Personal & Family" },
+    { token: "irs", official: ["irs.gov"], track: "Personal & Family" },
+    { token: "medicare", official: ["medicare.gov"], track: "Personal & Family" },
+    { token: "amazon", official: ["amazon.com", "amazon.co.uk", "amazon.ca"], track: "Personal & Family" },
+    { token: "apple", official: ["apple.com", "icloud.com"], track: "Personal & Family" },
+    { token: "coinbase", official: ["coinbase.com"], track: "Personal & Family" },
+    { token: "binance", official: ["binance.com", "binance.us"], track: "Personal & Family" },
+    { token: "netflix", official: ["netflix.com"], track: "Personal & Family" }
+  ];
+
+  const matchedSpoofBrands = [];
+  for (const b of protectedBrands) {
+    const inHostOrPath = hostname.includes(b.token) || fullPathQuery.includes(b.token);
+    const isOfficial = b.official.some(off => hostname === off || hostname.endsWith("." + off));
+    if (inHostOrPath && !isOfficial) {
+      // Avoid short-token false positives for "ups" or "irs" inside unrelated words
+      if ((b.token === "ups" || b.token === "irs") && !new RegExp(`(^|[^a-z0-9])${b.token}([^a-z0-9]|$)`).test(hostname + " " + fullPathQuery)) {
+        continue;
+      }
+      matchedSpoofBrands.push(b);
+      audience = b.track;
+    }
+  }
+
+  if (matchedSpoofBrands.length > 0) {
+    score += 42;
+    const brandNames = [...new Set(matchedSpoofBrands.map(b => b.token.toUpperCase()))].slice(0, 3).join(", ");
+    findings.push({
+      severity: "CRITICAL",
+      title: `Brand Impersonation / Lookalike Domain (${brandNames})`,
+      description: `The URL references "${brandNames}", but the actual registered root domain is "${registeredDomain}" rather than an official domain. This is the hallmark of combo-squatting and reverse-proxy AiTM phishing kits.`
+    });
+  }
+
+  // 6. URL Shortener / Obfuscated Redirect
+  const shorteners = [
+    "bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "is.gd",
+    "rebrand.ly", "shorturl.at", "ow.ly", "tiny.cc", "buff.ly", "s.id"
+  ];
+  if (shorteners.includes(registeredDomain)) {
+    score += 28;
+    findings.push({
+      severity: "HIGH",
+      title: "Masked URL Shortener / Hidden Destination",
+      description: `Shortener service "${registeredDomain}" conceals the final landing page. Threat actors routinely hide credential-harvesting and malware links behind shortened URLs in SMS and invoice emails.`
+    });
+  }
+
+  // 7. High-Abuse / Disposable TLD
+  const highRiskTlds = [
+    ".top", ".xyz", ".icu", ".vip", ".click", ".loan", ".work",
+    ".tk", ".ml", ".ga", ".cf", ".gq", ".buzz", ".rest", ".cfd", ".sbs", ".shop", ".online"
+  ];
+  if (highRiskTlds.includes(tld)) {
+    score += 26;
+    findings.push({
+      severity: "HIGH",
+      title: `High-Abuse Top-Level Domain (${tld})`,
+      description: `The "${tld}" TLD is heavily favored by disposable phishing infrastructure due to bulk low-cost registration and rapid domain rotation.`
+    });
+  }
+
+  // 8. Excessive subdomain chaining
+  if (hostLabels.length >= 4 && !isIPv4) {
+    score += 22;
+    findings.push({
+      severity: "HIGH",
+      title: `Excessive Subdomain Chaining (${subdomainDepth} Subdomain Levels)`,
+      description: `Hostname "${hostname}" stacks ${hostLabels.length} dot-separated segments to push the true root domain ("${registeredDomain}") out of view on mobile address bars.`
+    });
+  }
+
+  // 9. Unencrypted HTTP or non-standard port
+  if (protocol === "http" && /^http:\/\//i.test(input)) {
+    score += 18;
+    findings.push({
+      severity: "MEDIUM",
+      title: "Unencrypted HTTP Protocol (No TLS)",
+      description: "The link explicitly uses unencrypted http:// rather than https://. Never enter credentials or payment details on non-HTTPS pages."
+    });
+  }
+  if (parsed.port && !["80", "443"].includes(parsed.port)) {
+    score += 20;
+    findings.push({
+      severity: "HIGH",
+      title: `Non-Standard Network Port (:${parsed.port})`,
+      description: `Serving web pages on port :${parsed.port} is strongly associated with ad-hoc phishing servers, compromised devices, or staging kits.`
+    });
+  }
+
+  // 10. High-risk phishing path/query keywords
+  const suspiciousPathTerms = [
+    "verify", "login", "signin", "oauth", "session-reset", "suspend",
+    "redelivery", "unpaid-toll", "invoice", "wire", "wallet-connect", "update-billing", "auth"
+  ];
+  const matchedPathTerms = suspiciousPathTerms.filter(t => fullPathQuery.includes(t));
+  if (matchedPathTerms.length > 0 && findings.length > 0) {
+    score += 14;
+    findings.push({
+      severity: "HIGH",
+      title: "Credential / Payment Lure Keywords in URL Path",
+      description: `The URL path or query contains high-urgency action markers (${matchedPathTerms.slice(0, 3).join(", ")}) paired with untrusted domain indicators.`
+    });
+  }
+
+  if (findings.length > 0) {
+    score = findings.some(f => f.severity === "CRITICAL") ? Math.max(score, 78) : Math.max(score, 48);
+  }
+  score = Math.min(98, Math.max(5, score));
+
+  let riskLevel = "LOW RISK";
+  let riskColor = "var(--color-success)";
+  if (score >= 65) {
+    riskLevel = "CRITICAL PHISHING RISK";
+    riskColor = "var(--color-danger)";
+  } else if (score >= 35) {
+    riskLevel = "MODERATE SUSPICION";
+    riskColor = "var(--color-warning)";
+  }
+
+  return {
+    score,
+    riskLevel,
+    riskColor,
+    defanged: defangUrl(input),
+    protocol: protocol.toUpperCase(),
+    hostname,
+    registeredDomain,
+    tld,
+    subdomainDepth,
+    audience,
+    findings
+  };
+}
+
+function initUrlInspector() {
+  const tabText = document.getElementById("tabModeText");
+  const tabUrl = document.getElementById("tabModeUrl");
+  const panelText = document.getElementById("panelModeText");
+  const panelUrl = document.getElementById("panelModeUrl");
+  const urlInput = document.getElementById("urlInspectorInput");
+  const inspectBtn = document.getElementById("inspectUrlBtn");
+  const clearUrlBtn = document.getElementById("clearUrlBtn");
+  const resultsEl = document.getElementById("urlInspectorResults");
+  const samplePreview = document.getElementById("sampleForensicPreview");
+  const textResults = document.getElementById("analyzerResults");
+
+  if (!tabText || !tabUrl || !panelText || !panelUrl) return;
+
+  function switchMode(mode) {
+    const isUrl = mode === "url";
+    tabText.classList.toggle("active", !isUrl);
+    tabUrl.classList.toggle("active", isUrl);
+    tabText.setAttribute("aria-selected", String(!isUrl));
+    tabUrl.setAttribute("aria-selected", String(isUrl));
+    panelText.hidden = isUrl;
+    panelUrl.hidden = !isUrl;
+    if (samplePreview) samplePreview.style.display = isUrl ? "none" : "";
+    if (textResults && isUrl) textResults.style.display = "none";
+  }
+
+  tabText.addEventListener("click", () => switchMode("text"));
+  tabUrl.addEventListener("click", () => switchMode("url"));
+
+  function renderUrlReport(rawUrl) {
+    const report = inspectSuspiciousUrl(rawUrl);
+    if (!report || !resultsEl) return;
+
+    const isEnterprise = report.audience.toLowerCase().includes("enterprise");
+    const reportingTip = isEnterprise
+      ? "Enterprise / Workplace Action: Do NOT sign in or approve MFA prompts. Forward the defanged URL to your IT Security / SOC desk and inspect OAuth app consents."
+      : "Personal & Family Action: Do NOT tap the link or enter card/login details. Forward scam SMS texts to 7726 (SPAM) and navigate to the official website manually.";
+
+    const findingsHtml = report.findings.length === 0
+      ? `<div class="clean-state-box"><span class="clean-icon" aria-hidden="true">🛡️</span><div><strong>No Structural Spoofing Markers Detected</strong><p>The domain structure (${escapeHtml(report.registeredDomain)}) shows no obvious homoglyph, IP-host, shortener, or lookalike flags. Still verify the sender before entering passwords.</p></div></div>`
+      : report.findings.map(f => {
+          const cls = f.severity === "CRITICAL" ? "critical" : "high";
+          return `
+            <div class="flag-item ${cls}">
+              <div class="flag-header">
+                <span class="badge ${cls}">${escapeHtml(f.severity)}</span>
+                <span class="flag-title">${escapeHtml(f.title)}</span>
+              </div>
+              <p class="flag-desc">${escapeHtml(f.description)}</p>
+            </div>
+          `;
+        }).join("");
+
+    resultsEl.innerHTML = `
+      <div class="url-report-card">
+        <div class="url-report-header">
+          <div>
+            <span class="url-audience-pill">${escapeHtml(report.audience)}</span>
+            <h3 class="url-report-title" style="color: ${escapeHtml(report.riskColor)};">${escapeHtml(report.riskLevel)} &bull; ${escapeHtml(report.score)}/100</h3>
+          </div>
+          <div class="url-defanged-box">
+            <span class="url-defanged-label">Safe Defanged Artifact:</span>
+            <code>${escapeHtml(report.defanged)}</code>
+          </div>
+        </div>
+
+        <div class="url-anatomy-grid">
+          <div class="url-anatomy-cell">
+            <span class="anatomy-k">Registered Root Domain</span>
+            <strong class="anatomy-v">${escapeHtml(report.registeredDomain || report.hostname)}</strong>
+          </div>
+          <div class="url-anatomy-cell">
+            <span class="anatomy-k">Full Hostname</span>
+            <strong class="anatomy-v">${escapeHtml(report.hostname)}</strong>
+          </div>
+          <div class="url-anatomy-cell">
+            <span class="anatomy-k">TLD / Protocol</span>
+            <strong class="anatomy-v">${escapeHtml(report.tld)} &bull; ${escapeHtml(report.protocol)}</strong>
+          </div>
+          <div class="url-anatomy-cell">
+            <span class="anatomy-k">Subdomain Depth</span>
+            <strong class="anatomy-v">${escapeHtml(report.subdomainDepth)} level(s)</strong>
+          </div>
+        </div>
+
+        <div class="url-findings-list">
+          ${findingsHtml}
+        </div>
+
+        <div class="url-reporting-tip" role="note">
+          <strong>Recommended Defense Action:</strong> ${escapeHtml(reportingTip)}
+        </div>
+      </div>
+    `;
+    resultsEl.hidden = false;
+  }
+
+  document.querySelectorAll(".url-preset-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const sampleUrl = chip.getAttribute("data-url") || "";
+      if (urlInput) urlInput.value = sampleUrl;
+      document.querySelectorAll(".url-preset-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      renderUrlReport(sampleUrl);
+    });
+  });
+
+  if (inspectBtn && urlInput) {
+    inspectBtn.addEventListener("click", () => {
+      const val = urlInput.value.trim();
+      if (!val) {
+        urlInput.focus();
+        return;
+      }
+      renderUrlReport(val);
+    });
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        inspectBtn.click();
+      }
+    });
+  }
+
+  if (clearUrlBtn && urlInput) {
+    clearUrlBtn.addEventListener("click", () => {
+      urlInput.value = "";
+      if (resultsEl) {
+        resultsEl.hidden = true;
+        resultsEl.innerHTML = "";
+      }
+      document.querySelectorAll(".url-preset-chip").forEach(c => c.classList.remove("active"));
+      urlInput.focus();
+    });
+  }
+}
+
+/* ==========================================================================
+   Dedicated /guides Hub — Personal, Enterprise & Shared Audience Filter
+   ========================================================================== */
+function initGuidesFilter() {
+  const filterBtns = document.querySelectorAll(".audience-filter-btn");
+  const guideCards = document.querySelectorAll(".hub-guide-card");
+  const countLabel = document.getElementById("guidesVisibleCount");
+  const searchInput = document.getElementById("guidesHubSearch");
+
+  if (filterBtns.length === 0 || guideCards.length === 0) return;
+
+  let activeAudience = "all";
+
+  function applyGuideFilters() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    let visibleCount = 0;
+
+    guideCards.forEach(card => {
+      const cardAudience = (card.getAttribute("data-audience") || "personal").toLowerCase();
+      const cardText = (card.textContent || "").toLowerCase();
+
+      let matchesAudience = false;
+      if (activeAudience === "all") {
+        matchesAudience = true;
+      } else if (activeAudience === "personal") {
+        matchesAudience = cardAudience === "personal" || cardAudience === "both";
+      } else if (activeAudience === "enterprise") {
+        matchesAudience = cardAudience === "enterprise" || cardAudience === "both";
+      } else if (activeAudience === "both") {
+        matchesAudience = cardAudience === "both";
+      }
+
+      const matchesSearch = !query || cardText.includes(query);
+      const show = matchesAudience && matchesSearch;
+      card.style.display = show ? "" : "none";
+      if (show) visibleCount += 1;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visibleCount} of ${guideCards.length} investigative guides`;
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeAudience = btn.getAttribute("data-audience-filter") || "all";
+      filterBtns.forEach(b => {
+        const isCurrent = b === btn;
+        b.classList.toggle("active", isCurrent);
+        b.setAttribute("aria-pressed", String(isCurrent));
+      });
+      applyGuideFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyGuideFilters);
+  }
+}
