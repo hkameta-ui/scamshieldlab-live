@@ -37,6 +37,59 @@
     "mainEntityOfPage": "https://scamshieldlab.com/guide-voice-cloning"
   }
   </script>
+  <!-- Rich Snippet Structured Data: BreadcrumbList & FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scamshieldlab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://scamshieldlab.com/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Zero-Shot AI Voice Cloning: How 3 Seconds of Audio Fuels Vishing Extortion",
+          "item": "https://scamshieldlab.com/guide-voice-cloning"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How little audio do scammers need to clone a family member's voice with AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern zero-shot neural speech models can synthesize a convincing voice timbre from as little as three to ten seconds of clear audio scraped from TikTok, Instagram Reels, or voicemail greetings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most reliable defense against an AI-cloned emergency phone call?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agree on an offline Family Safe Word in advance, ask for it during any urgent crisis call, and hang up to dial your relative back directly on their saved mobile number."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
   
   <!-- Security Standards Compliance (Rule 2) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://www.googletagservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.googleadservices.com;">
@@ -395,6 +448,19 @@
             <a href="/how-we-score" style="color: var(--color-primary); text-decoration: underline;">Scoring Engine</a>
           </span>
         </aside>
+
+            <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
+      <section class="guide-faq-section" aria-label="Frequently Asked Questions" style="margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+        <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Frequently Asked Questions</h2>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">How little audio do scammers need to clone a family member&#x27;s voice with AI?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Modern zero-shot neural speech models can synthesize a convincing voice timbre from as little as three to ten seconds of clear audio scraped from TikTok, Instagram Reels, or voicemail greetings.</p>
+          </details>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">What is the most reliable defense against an AI-cloned emergency phone call?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Agree on an offline Family Safe Word in advance, ask for it during any urgent crisis call, and hang up to dial your relative back directly on their saved mobile number.</p>
+          </details>
+      </section>
 
       <!-- Related Threat Investigations (Internal Cross-Linking) -->
       <section aria-label="Related Threat Investigations" style="margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">

@@ -1864,6 +1864,59 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             self.assertNotIn('<li><a href="#guides">Guides</a></li>', txt, f"{fname} still uses #guides hash anchor in nav")
             self.assertNotIn('<li><a href="/#guides">Guides</a></li>', txt, f"{fname} still uses /#guides hash anchor in nav")
 
+    def test_all_guides_have_valid_breadcrumb_and_unique_faqpage_jsonld(self):
+        """Phase 1.3 Guardrail: Validates all JSON-LD blocks parse cleanly and all 18 guides have BreadcrumbList (/guides) + unique FAQPage Q&As matching visible markup."""
+        import json as _json
+        ld_pat = re.compile(r'<script\s+type="application/ld\+json"\s*>(.*?)</script>', re.I | re.S)
+
+        # 1. Every JSON-LD block across all published pages must parse with zero JSON syntax errors
+        for fname in PUBLISHED_HTML_FILES:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            blocks = ld_pat.findall(txt)
+            if fname in ("index.html", "guides.html") or fname.startswith("guide-"):
+                self.assertGreaterEqual(len(blocks), 1, f"{fname} missing JSON-LD structured data")
+            for idx, raw in enumerate(blocks):
+                try:
+                    _json.loads(raw.strip())
+                except Exception as exc:
+                    self.fail(f"{fname} JSON-LD block #{idx + 1} failed json.loads(): {exc}")
+
+        # 2. All 18 guides must include BreadcrumbList (/guides) + unique FAQPage + visible .guide-faq-section
+        guides = sorted(f for f in os.listdir(WORKSPACE_ROOT) if f.startswith("guide-") and f.endswith(".html"))
+        seen_questions = set()
+        for g in guides:
+            with open(os.path.join(WORKSPACE_ROOT, g), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('class="guide-faq-section"', txt, f"{g} missing visible .guide-faq-section")
+
+            found_bc = False
+            found_faq = False
+            for raw in ld_pat.findall(txt):
+                obj = _json.loads(raw.strip())
+                nodes = obj.get("@graph", [obj]) if isinstance(obj, dict) else []
+                for node in nodes:
+                    if not isinstance(node, dict):
+                        continue
+                    ntype = node.get("@type")
+                    if ntype == "BreadcrumbList":
+                        items = node.get("itemListElement", [])
+                        self.assertGreaterEqual(len(items), 3, f"{g} BreadcrumbList needs 3 levels")
+                        self.assertEqual(items[1].get("item"), "https://scamshieldlab.com/guides", f"{g} BreadcrumbList level 2 must link to /guides")
+                        found_bc = True
+                    elif ntype == "FAQPage":
+                        entities = node.get("mainEntity", [])
+                        self.assertGreaterEqual(len(entities), 2, f"{g} FAQPage must have at least 2 Q&As")
+                        for qobj in entities:
+                            qtext = (qobj.get("name") or "").strip().lower()
+                            atext = ((qobj.get("acceptedAnswer") or {}).get("text") or "").strip()
+                            self.assertTrue(len(qtext) >= 15 and len(atext) >= 40, f"{g} has undersized FAQ entry")
+                            self.assertNotIn(qtext, seen_questions, f"Duplicate FAQ question across guides: '{qtext}'")
+                            seen_questions.add(qtext)
+                        found_faq = True
+            self.assertTrue(found_bc, f"{g} missing BreadcrumbList JSON-LD")
+            self.assertTrue(found_faq, f"{g} missing FAQPage JSON-LD")
+
 
 if __name__ == "__main__":
 

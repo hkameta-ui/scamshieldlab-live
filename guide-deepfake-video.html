@@ -46,6 +46,59 @@
     "dateModified": "2026-12-07"
   }
   </script>
+  <!-- Rich Snippet Structured Data: BreadcrumbList & FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://scamshieldlab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://scamshieldlab.com/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Spotting Live Deepfake Video Calls on Zoom & Teams: Biometric Forensics",
+          "item": "https://scamshieldlab.com/guide-deepfake-video"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can finance teams verify an executive on a live video conference?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the speaker to turn their head sideways in profile, wave a hand across their face to stress-test real-time face-swap rendering, and always confirm wire changes via an independent callback to a directory number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are real-time deepfake video calls increasingly targeting corporate treasury staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern virtual-camera overlays let attackers impersonate a CFO or regional director on Zoom or Teams to bypass written email filters and pressure employees into urgent international wire settlements."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
 
   <!-- Security Standards Compliance (Rule 2) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://www.googletagservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.googleadservices.com;">
@@ -318,6 +371,19 @@
           </ol>
         </div>
       </div>
+
+            <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
+      <section class="guide-faq-section" aria-label="Frequently Asked Questions" style="margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+        <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Frequently Asked Questions</h2>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">How can finance teams verify an executive on a live video conference?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Ask the speaker to turn their head sideways in profile, wave a hand across their face to stress-test real-time face-swap rendering, and always confirm wire changes via an independent callback to a directory number.</p>
+          </details>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">Why are real-time deepfake video calls increasingly targeting corporate treasury staff?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Modern virtual-camera overlays let attackers impersonate a CFO or regional director on Zoom or Teams to bypass written email filters and pressure employees into urgent international wire settlements.</p>
+          </details>
+      </section>
 
       <!-- Related Threat Investigations (Internal Cross-Linking) -->
       <section aria-label="Related Threat Investigations" style="margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
