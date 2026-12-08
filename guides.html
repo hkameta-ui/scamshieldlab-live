@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield Lab Guides: Personal &amp; Enterprise Threat Library</title>
+
+  <meta name="description" content="Browse 18 investigative fraud guides organized by Personal &amp; Family, Enterprise &amp; Workplace, and shared phishing, quishing, and AI voice threats.">
+  <meta name="keywords" content="scam guides, personal fraud defense, enterprise cybersecurity threats, phishing links, quishing, AI voice cloning, deepfake wire fraud, ScamShield Lab">
+  <meta name="author" content="ScamShield Lab Research">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://scamshieldlab.com/guides">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScamShield Lab - AI Forensic Analyzer">
+  <meta property="og:title" content="ScamShield Lab Guides: Personal &amp; Enterprise Threat Library">
+  <meta property="og:description" content="Explore 18 research-backed threat teardowns filtered by Personal &amp; Family, Enterprise &amp; Workplace, and shared cross-cutting scam vectors.">
+  <meta property="og:url" content="https://scamshieldlab.com/guides">
+  <meta property="og:image" content="https://scamshieldlab.com/assets/images/hero.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ScamShield Lab Guides: Personal &amp; Enterprise Threat Library">
+  <meta name="twitter:description" content="Filter 18 investigative cyber-fraud guides across Personal &amp; Family and Enterprise &amp; Workplace threat tracks.">
+  <meta name="twitter:image" content="https://scamshieldlab.com/assets/images/hero.jpg">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://scamshieldlab.com/guides#collection",
+        "url": "https://scamshieldlab.com/guides",
+        "name": "ScamShield Lab Threat Research Library — Personal & Enterprise Guides",
+        "description": "Investigative cybersecurity and fraud defense guides organized into Personal & Family, Enterprise & Workplace, and shared cross-cutting threat vectors.",
+        "isPartOf": {
+          "@id": "https://scamshieldlab.com/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://scamshieldlab.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Threat Research Guides",
+            "item": "https://scamshieldlab.com/guides"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Security Standards Compliance (Rule 2) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://www.googletagservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.googleadservices.com;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Cache Invalidation -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Performance Preconnect & Zero-Shift Font Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- Google AdSense Verification & Auto-Ads Script -->
+  <meta name="google-adsense-account" content="ca-pub-7565560894775775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7565560894775775" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261208-url-guides">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <script src="config.js?v=20261208-url-guides" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <aside class="site-ticker" aria-label="Live Threat Intelligence Terminal">
+    <div class="container ticker-wrap">
+      <div class="ticker-badge intel-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>Intel Feed</span>
+      </div>
+      <div class="ticker-viewport" id="liveThreatTicker" role="status" aria-live="polite">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #94A3B8;">Connecting to telemetry feed...</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="ScamShield Lab Home">
+        <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="36" height="36" decoding="async">
+        <div class="brand-text-col">
+          <span class="brand-main-title">ScamShield<span class="brand-lab-accent">Lab</span></span>
+          <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="main-nav">
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="/#analyzer">Scanner</a></li>
+          <li><a href="/quiz">Spot the Fake</a></li>
+          <li><a href="/family-safe-word">Safe Word Kit</a></li>
+          <li><a href="/incident-response" style="color: #EF4444; font-weight: 700;">🚨 Got Scammed?</a></li>
+          <li><a href="/#threat-radar">Threat Radar</a></li>
+          <li><a href="/guides" class="active">Guides</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/#analyzer" class="nav-cta-btn">
+          <span class="pulse-beacon" aria-hidden="true"></span>
+          <span>Instant Scan</span>
+        </a>
+        <button type="button" class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Toggle Navigation Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section-wrapper">
+    <div class="container">
+      <div class="section-header" style="text-align: left; max-width: 920px; margin-left: 0;">
+        <span class="section-tag">Investigative Threat Research Library</span>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 2.85rem); margin-bottom: 0.85rem;">
+          Personal &amp; Enterprise Scam Defense Guides
+        </h1>
+        <p class="section-description" style="margin: 0; max-width: 820px;">
+          Modern cyber fraud spans both household inboxes and corporate finance desks. Rather than splitting identical attack mechanics across duplicate pages, ScamShield Lab maintains one authoritative forensic teardown per threat and tags each investigation by audience: <strong>Personal &amp; Family</strong>, <strong>Enterprise &amp; Workplace</strong>, or <strong>Personal &amp; Enterprise</strong> for cross-cutting vectors such as suspicious links, QR quishing, synthetic voice calls, and deepfake video meetings.
+        </p>
+      </div>
+
+      <!-- Dual-Track Overview Banner -->
+      <section aria-label="Audience Track Architecture" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.75rem 0;">
+        <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.32); border-radius: var(--radius-md); padding: 1.15rem;">
+          <span class="audience-badge personal">Track 1 &bull; Personal &amp; Family</span>
+          <h2 style="font-size: 1.1rem; color: #F8FAFC; margin: 0.65rem 0 0.4rem;">Household &amp; Consumer Protection</h2>
+          <p style="font-size: 0.9rem; color: #CBD5E1; margin: 0; line-height: 1.6;">
+            Covers parcel smishing, toll texts, Medicare and IRS impersonation, student loan forgiveness traps, romance-investment fraud, and fake tech-support lockouts designed to pressure individuals and older relatives.
+          </p>
+        </div>
+
+        <div style="background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: var(--radius-md); padding: 1.15rem;">
+          <span class="audience-badge both">Shared Cross-Cutting Vectors</span>
+          <h2 style="font-size: 1.1rem; color: #F8FAFC; margin: 0.65rem 0 0.4rem;">Attacks Hitting Both Homes &amp; Offices</h2>
+          <p style="font-size: 0.9rem; color: #CBD5E1; margin: 0; line-height: 1.6;">
+            Clicking a disguised phishing link, scanning a tampered QR code, answering an AI-cloned voice call, or granting remote screen access compromises consumer bank accounts and enterprise single sign-on sessions through the same core mechanics.
+          </p>
+        </div>
+
+        <div style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(129, 140, 248, 0.38); border-radius: var(--radius-md); padding: 1.15rem;">
+          <span class="audience-badge enterprise">Track 2 &bull; Enterprise &amp; Workplace</span>
+          <h2 style="font-size: 1.1rem; color: #F8FAFC; margin: 0.65rem 0 0.4rem;">Corporate Finance &amp; Identity Defense</h2>
+          <p style="font-size: 0.9rem; color: #CBD5E1; margin: 0; line-height: 1.6;">
+            Focuses on executive deepfake wire fraud, reverse-proxy Microsoft 365 and Okta session hijacking, corporate quishing emails, helpdesk SIM-swap takeovers, and our browser-side <a href="/#analyzer" style="color: var(--color-primary); text-decoration: underline;">Suspicious URL Inspector</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Audience Filter & Live Search -->
+      <div class="guides-hub-controls" role="region" aria-label="Filter Threat Guides">
+        <div class="audience-filter-group" role="group" aria-label="Filter guides by audience">
+          <button type="button" class="audience-filter-btn active" data-audience-filter="all" aria-pressed="true">All Guides (18)</button>
+          <button type="button" class="audience-filter-btn" data-audience-filter="personal" aria-pressed="false">Personal &amp; Family (18)</button>
+          <button type="button" class="audience-filter-btn" data-audience-filter="enterprise" aria-pressed="false">Enterprise &amp; Workplace (7)</button>
+          <button type="button" class="audience-filter-btn" data-audience-filter="both" aria-pressed="false">Shared Vectors Only (7)</button>
+        </div>
+        <label for="guidesHubSearch" class="skip-link">Search guides by keyword</label>
+        <input type="search" id="guidesHubSearch" class="guides-hub-search" placeholder="Search threats (e.g., phishing, deepfake, IRS, SIM)..." autocomplete="off">
+      </div>
+
+      <p id="guidesVisibleCount" role="status" aria-live="polite" style="font-family: var(--font-mono); font-size: 0.84rem; color: #94A3B8; margin: 0 0 0.5rem;">
+        Showing 18 of 18 investigative guides
+      </p>
+
+      <!-- All 18 Canonical Guides Grid -->
+      <section class="guides-hub-grid" aria-label="Published Threat Investigations">
+
+        <!-- SHARED PERSONAL & ENTERPRISE (7) -->
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Links &amp; 2FA</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-phishing">Reverse-Proxy AiTM Phishing &amp; Suspicious Links</a></h3>
+            <p class="hub-card-desc">How adversary-in-the-middle kits steal active session cookies past SMS 2FA on both personal banking portals and enterprise Microsoft 365 logins, plus how FIDO2 passkeys stop replay attacks.</p>
+          </div>
+          <a href="/guide-phishing" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">QR Phishing</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-quishing">QR Code Phishing (Quishing) &amp; Mobile Redirects</a></h3>
+            <p class="hub-card-desc">Why attackers embed QR codes inside corporate MFA reset emails and public parking meters to shift victims onto unmanaged smartphones outside email gateway filters.</p>
+          </div>
+          <a href="/guide-quishing" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Voice AI</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-voice-cloning">AI Voice Cloning &amp; Synthetic Vishing Defense</a></h3>
+            <p class="hub-card-desc">Examines 3-second neural voice synthesis used in both grandparent emergency calls and executive wire-transfer authorizations, with offline challenge-word protocols.</p>
+          </div>
+          <a href="/guide-voice-cloning" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Video Deepfakes</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-deepfake-video">Real-Time Deepfake Video Calls &amp; CFO Wire Fraud</a></h3>
+            <p class="hub-card-desc">Forensic breakdown of live face-swap virtual cameras targeting corporate treasury teams and personal video chats, including visual artifacts and out-of-band callback checks.</p>
+          </div>
+          <a href="/guide-deepfake-video" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Endpoint Takeover</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-remote-access-scams">Remote Access Scams (AnyDesk &amp; Screen-Share Hijacks)</a></h3>
+            <p class="hub-card-desc">Dissects how fake IT support and bank fraud agents abuse legitimate remote administration tools to drain accounts and deploy persistent access on home and work laptops.</p>
+          </div>
+          <a href="/guide-remote-access-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Telecom Hijack</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-sim-swapping">SIM Swapping &amp; Carrier Port-Out Takeovers</a></h3>
+            <p class="hub-card-desc">Explains how threat actors socially engineer mobile carriers to hijack phone numbers, intercept SMS recovery codes, and lock executives and individuals out of financial apps.</p>
+          </div>
+          <a href="/guide-sim-swapping" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="both">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge both">Personal &amp; Enterprise</span>
+              <span class="audience-badge enterprise">Wire &amp; Zelle</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-bank-impersonation">Bank Fraud Department Impersonation &amp; Spoofed Caller ID</a></h3>
+            <p class="hub-card-desc">How spoofed bank numbers and fake Zelle reversal alerts persuade personal account holders and small-business treasurers to read back one-time passcodes.</p>
+          </div>
+          <a href="/guide-bank-impersonation" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <!-- PERSONAL & FAMILY (11) -->
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-delivery-scams">USPS Delivery &amp; Unpaid Road Toll Smishing</a></h3>
+            <p class="hub-card-desc">Why $2 parcel redelivery and SunPass/E-ZPass toll texts harvest full payment cards and Apple Pay/Google Pay provisioning codes through disposable .top and .xyz domains.</p>
+          </div>
+          <a href="/guide-delivery-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-job-scams">Fake Remote Job Offers &amp; Task Deposit Traps</a></h3>
+            <p class="hub-card-desc">Unpacks WhatsApp recruiter scripts, fake app-optimization dashboards, and escalating "lucky order" crypto deposit requirements targeting job seekers.</p>
+          </div>
+          <a href="/guide-job-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-pig-butchering">Pig Butchering (Sha Zhu Pan) Crypto Confidence Fraud</a></h3>
+            <p class="hub-card-desc">Traces the multi-week grooming pipeline from casual wrong-number texts to rigged liquidity-pool trading apps that lock withdrawals behind fabricated tax fees.</p>
+          </div>
+          <a href="/guide-pig-butchering" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-digital-arrest">Digital Arrest &amp; Fake Law Enforcement Video Coercion</a></h3>
+            <p class="hub-card-desc">How staged police studio backdrops and fabricated customs warrants isolate targets on continuous video calls until savings are wired to "safe custody" accounts.</p>
+          </div>
+          <a href="/guide-digital-arrest" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-crypto-drainer-scams">Web3 Crypto Wallet Drainers &amp; Permit2 Exploits</a></h3>
+            <p class="hub-card-desc">Technical analysis of fake airdrop portals and deceptive off-chain Permit2 signatures that silently authorize unlimited token transfers without exposing seed phrases.</p>
+          </div>
+          <a href="/guide-crypto-drainer-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-student-loan-scams">Student Loan Forgiveness &amp; FSA ID Impersonation</a></h3>
+            <p class="hub-card-desc">Identifies unlawful upfront consolidation fees, fake forgiveness deadline letters, and credential-harvesting portals targeting federal borrowers.</p>
+          </div>
+          <a href="/guide-student-loan-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-check-overpayment">Fake Check Overpayment &amp; Marketplace Deposit Fraud</a></h3>
+            <p class="hub-card-desc">Explains the banking funds-availability gap that makes bounced checks look cleared for days while victims wire back "excess" funds to scammers.</p>
+          </div>
+          <a href="/guide-check-overpayment" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-tech-support-popups">Browser-Locker Tech Support Popups &amp; Fake Virus Alerts</a></h3>
+            <p class="hub-card-desc">Shows how fullscreen HTML5 scareware traps mimic operating-system warnings with loud alarms to push callers into fraudulent support hotlines.</p>
+          </div>
+          <a href="/guide-tech-support-popups" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-romance-investment-recovery">Secondary Crypto &amp; Fraud Recovery Scams</a></h3>
+            <p class="hub-card-desc">Exposes bogus "ethical hackers" and fabricated blockchain recovery agencies that target previous fraud victims for secondary advance fees.</p>
+          </div>
+          <a href="/guide-romance-investment-recovery" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-medicare-healthcare-scams">Medicare Card Replacement &amp; Healthcare Impersonation</a></h3>
+            <p class="hub-card-desc">How cold callers exploit annual enrollment windows and fake "chip-enabled plastic Medicare cards" to harvest Medicare Beneficiary Identifiers and bill fraudulent claims.</p>
+          </div>
+          <a href="/guide-medicare-healthcare-scams" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-irs-tax-impersonation">IRS Tax Impersonation &amp; Fake Audit Demand Notices</a></h3>
+            <p class="hub-card-desc">Clarifies official IRS written-notice protocols and dismantles coercive phone threats demanding immediate gift-card, wire, or cryptocurrency tax settlements.</p>
+          </div>
+          <a href="/guide-irs-tax-impersonation" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+      </section>
+
+      <!-- Editorial Methodology & Upcoming Enterprise Research Roadmap -->
+      <section aria-label="Enterprise Research Roadmap" style="margin-top: 3rem; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(129, 140, 248, 0.3); border-radius: var(--radius-lg); padding: 1.75rem;">
+        <span class="audience-badge enterprise">Upcoming Enterprise &amp; Workplace Series</span>
+        <h2 style="font-size: 1.45rem; color: #F8FAFC; margin: 0.7rem 0 0.75rem;">Expanding Dedicated Workplace &amp; Small-Business Teardowns</h2>
+        <p style="font-size: 0.96rem; color: #CBD5E1; line-height: 1.7; margin: 0 0 1rem;">
+          While our seven shared-vector investigations already cover the most common workplace entry points — suspicious links, QR quishing, synthetic voice calls, live video deepfakes, remote-access tool abuse, SIM swapping, and spoofed bank wire desks — our editorial calendar is expanding with dedicated enterprise casebooks built for finance controllers, HR teams, and IT administrators:
+        </p>
+        <ul style="color: #CBD5E1; font-size: 0.94rem; line-height: 1.75; padding-left: 1.3rem; margin: 0 0 1.25rem;">
+          <li><strong>Business Email Compromise (BEC) &amp; Vendor Invoice Hijacking:</strong> Dissecting compromised supplier threads, ACH routing-number change lures, and dual-control verification workflows.</li>
+          <li><strong>Microsoft 365 &amp; DocuSign OAuth Consent Phishing:</strong> Analyzing illicit cloud-app permission grants that persist even after an employee resets their password.</li>
+          <li><strong>IT Helpdesk Vishing &amp; MFA Push-Fatigue Attacks:</strong> How adversaries flood Okta and Duo push notifications and impersonate internal service desks to enroll rogue authenticator devices.</li>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;">
+          <a href="/#analyzer" class="btn btn-primary">Open Message &amp; URL Inspector</a>
+          <a href="/incident-response" class="btn btn-secondary">Emergency Incident Playbook</a>
+          <a href="/family-safe-word" class="btn btn-secondary">Family Safe Word Kit</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="32" height="32" loading="lazy" decoding="async">
+            <div class="brand-text-col">
+              <span class="brand-main-title" style="font-size: 1.15rem;">ScamShield<span class="brand-lab-accent">Lab</span></span>
+              <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Independent global public cyber defense platform delivering zero-storage heuristic threat analysis and research-backed scam education for families and organizations.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Defense Tools</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/#analyzer">AI Message &amp; URL Inspector</a></li>
+            <li><a href="/guides">Personal &amp; Enterprise Guides</a></li>
+            <li><a href="/quiz">Spot the Fake Quiz</a></li>
+            <li><a href="/family-safe-word">Family Safe Word Kit</a></li>
+            <li><a href="/incident-response">Emergency Incident Playbook</a></li>
+            <li><a href="/how-we-score">How We Score Algorithm</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Shared High-Risk Threats</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/guide-phishing">Phishing &amp; 2FA Bypasses</a></li>
+            <li><a href="/guide-quishing">QR Code Phishing (Quishing)</a></li>
+            <li><a href="/guide-voice-cloning">AI Voice Cloning Defense</a></li>
+            <li><a href="/guide-deepfake-video">Deepfake Video Wire Fraud</a></li>
+            <li><a href="/guide-remote-access-scams">Remote Access Takeovers</a></li>
+            <li><a href="/guide-sim-swapping">SIM Swapping Defense</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal &amp; Trust</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/about">About ScamShield Lab</a></li>
+            <li><a href="/editorial-policy">Editorial Standards &amp; E-E-A-T</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href=".well-known/security.txt">Security.txt (RFC 9116)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 ScamShield Lab - AI Forensic Analyzer. All rights reserved. Built for global public cyber defense.</div>
+        <div>
+          <span>Zero-Trust Protocol Active</span> &bull;
+          <a href="/privacy" style="color: var(--text-faint);">Privacy</a> &bull;
+          <a href="/terms" style="color: var(--text-faint);">Terms &amp; Disclosures</a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Notice &amp; Non-Affiliation:</strong> ScamShield Lab - AI Forensic Analyzer (scamshieldlab.com) is an independent cybersecurity awareness and educational platform. It is not affiliated with, sponsored by, or connected to the Government of Singapore, GovTech Singapore, the National Crime Prevention Council (NCPC), or the official Singapore mobile application at scamshield.gov.sg.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/threat-data.js?v=20261208-url-guides"></script>
+  <script src="js/app.js?v=20261208-url-guides"></script>
+</body>
+</html>

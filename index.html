@@ -114,11 +114,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7565560894775775" crossorigin="anonymous"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/styles.css?v=20261207-csp-entity">
+  <link rel="stylesheet" href="css/styles.css?v=20261208-url-guides">
   <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
 
   <!-- Configuration & AdSense Loader -->
-  <script src="config.js?v=20261207-csp-entity" defer></script>
+  <script src="config.js?v=20261208-url-guides" defer></script>
 </head>
 <body>
 
@@ -157,7 +157,7 @@
           <li><a href="/family-safe-word">Safe Word Kit</a></li>
           <li><a href="/incident-response" style="color: #EF4444; font-weight: 700;">🚨 Got Scammed?</a></li>
           <li><a href="#threat-radar">Threat Radar</a></li>
-          <li><a href="#guides">Guides</a></li>
+          <li><a href="/guides">Guides</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
@@ -367,6 +367,19 @@
         </div>
 
         <div class="analyzer-card">
+          <!-- Analyzer Mode Switcher (Message/Email vs. Suspicious URL Inspector) -->
+          <div class="analyzer-mode-tabs" role="tablist" aria-label="Scanner Mode">
+            <button type="button" role="tab" id="tabModeText" class="analyzer-mode-tab active" aria-selected="true" aria-controls="panelModeText">
+              <span aria-hidden="true">📝</span> Message &amp; Email Scanner
+            </button>
+            <button type="button" role="tab" id="tabModeUrl" class="analyzer-mode-tab" aria-selected="false" aria-controls="panelModeUrl">
+              <span aria-hidden="true">🔗</span> Suspicious URL &amp; Link Inspector
+              <span class="mode-tab-pill">Personal &amp; Enterprise</span>
+            </button>
+          </div>
+
+          <!-- Mode 1: Message & Email Heuristic Scanner -->
+          <div id="panelModeText" role="tabpanel" aria-labelledby="tabModeText">
           <!-- Preset Chips -->
           <div class="presets-group">
             <span class="presets-label">Quick Test Presets:</span>
@@ -389,6 +402,41 @@
               <span>⚡</span> Run Neural Heuristic Scan
             </button>
             <button type="button" id="clearTextBtn" class="btn btn-secondary">Clear</button>
+          </div>
+          </div>
+
+          <!-- Mode 2: Client-Side Suspicious URL & Lookalike Domain Inspector -->
+          <div id="panelModeUrl" role="tabpanel" aria-labelledby="tabModeUrl" hidden>
+            <div class="presets-group">
+              <span class="presets-label">URL Test Samples (Personal &amp; Workplace):</span>
+              <div id="urlPresetsContainer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="preset-chip url-preset-chip" data-url="https://usps-redelivery-fee.top/track?id=920589" aria-label="Test Personal USPS Lookalike URL"><span class="chip-dot"></span>📦 Personal: USPS Lookalike</button>
+                <button type="button" class="preset-chip url-preset-chip" data-url="https://chase.com@secure-verify-desk.xyz/login" aria-label="Test Personal Bank Credential Spoof URL"><span class="chip-dot"></span>🏦 Personal: Bank @-Spoof</button>
+                <button type="button" class="preset-chip url-preset-chip" data-url="https://login.microsoftonline.com.auth-session-reset.icu/oauth2" aria-label="Test Enterprise Microsoft 365 Subdomain Spoof URL"><span class="chip-dot"></span>🏢 Enterprise: M365 Spoof</button>
+                <button type="button" class="preset-chip url-preset-chip" data-url="https://bit.ly/docusign-urgent-wire-invoice" aria-label="Test Enterprise Masked Shortener URL"><span class="chip-dot"></span>🏢 Enterprise: DocuSign Shortener</button>
+                <button type="button" class="preset-chip url-preset-chip" data-url="https://www.usps.com/manage/" aria-label="Test Safe Official Domain"><span class="chip-dot"></span>🛡️ Official Domain</button>
+              </div>
+            </div>
+
+            <div class="analyzer-input-area">
+              <div class="analyzer-label-row">
+                <label for="urlInspectorInput" class="analyzer-label">Suspicious Link or Domain (Defanged Locally &mdash; Never Visited):</label>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">In-Browser Client-Side URL Parser &bull; Zero Outbound Requests</span>
+              </div>
+              <input type="text" id="urlInspectorInput" class="url-inspector-input" placeholder="Paste any link (e.g. https://login.microsoftonline.com.verify.top/auth or bit.ly/...)" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="analyzer-actions">
+              <button type="button" id="inspectUrlBtn" class="btn btn-primary">
+                <span aria-hidden="true">🔍</span> Inspect URL Safely
+              </button>
+              <button type="button" id="clearUrlBtn" class="btn btn-secondary">Clear</button>
+            </div>
+
+            <!-- Live URL Inspection Output -->
+            <div id="urlInspectorResults" class="url-inspector-results" role="region" aria-live="polite" hidden>
+              <!-- Populated safely via escapeHtml in app.js -->
+            </div>
           </div>
 
           <!-- Scanning Indicator -->
@@ -1630,7 +1678,7 @@
   <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Scroll back to top of page" title="Back to top">&uarr;</button>
 
   <!-- Scripts -->
-  <script src="js/threat-data.js?v=20261207-csp-entity"></script>
-  <script src="js/app.js?v=20261207-csp-entity"></script>
+  <script src="js/threat-data.js?v=20261208-url-guides"></script>
+  <script src="js/app.js?v=20261208-url-guides"></script>
 </body>
 </html>

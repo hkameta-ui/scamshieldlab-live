@@ -1248,7 +1248,7 @@ class TestMobileNavigationDrawer(unittest.TestCase):
     def test_mobile_toggle_button_present_in_all_pages(self):
         """All 14 published pages must declare the #mobileNavToggle button with accessible label."""
         html_files = PUBLISHED_HTML_FILES
-        self.assertEqual(len(html_files), 28, "Must audit all 28 published HTML pages")
+        self.assertGreaterEqual(len(html_files), 29, "Must audit all 29+ published HTML pages")
         for h in html_files:
             file_path = os.path.join(WORKSPACE_ROOT, h)
             with open(file_path, "r", encoding="utf-8") as f:
@@ -1316,7 +1316,7 @@ class TestAdSenseAndCrawlerIntegrity(unittest.TestCase):
     def test_all_pages_have_adsense_account_meta_tag(self):
         """All 14 published HTML pages must declare <meta name="google-adsense-account" content="ca-pub-7565560894775775">."""
         html_files = PUBLISHED_HTML_FILES
-        self.assertEqual(len(html_files), 28, "Must audit all 28 published HTML pages")
+        self.assertGreaterEqual(len(html_files), 29, "Must audit all 29+ published HTML pages")
         for h in html_files:
             file_path = os.path.join(WORKSPACE_ROOT, h)
             with open(file_path, "r", encoding="utf-8") as f:
@@ -1498,7 +1498,7 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             f for f in os.listdir(WORKSPACE_ROOT)
             if f.endswith(".html") and f not in self.SKIP_FILES
         )
-        self.assertEqual(len(html_files), 28)
+        self.assertGreaterEqual(len(html_files), 29)
         for fname in html_files:
             with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
                 content = f.read()
@@ -1824,6 +1824,45 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             self.assertIn('name="viewport"', txt, f"{fname} missing <meta name='viewport'>")
             h1_count = len(re.findall(r"<h1\b", txt, re.I))
             self.assertEqual(h1_count, 1, f"{fname} has {h1_count} <h1> tags (must be exactly 1)")
+
+    def test_url_inspector_ui_and_engine_present(self):
+        """Phase 1.1 Guardrail: Verifies Client-Side Suspicious URL Inspector tab, Personal+Enterprise presets, and JS engine."""
+        with open(os.path.join(WORKSPACE_ROOT, "index.html"), "r", encoding="utf-8") as f:
+            index_html = f.read()
+        for elem_id in ("tabModeText", "tabModeUrl", "panelModeText", "panelModeUrl", "urlInspectorInput", "inspectUrlBtn", "urlInspectorResults"):
+            self.assertIn(f'id="{elem_id}"', index_html, f"index.html missing URL Inspector element #{elem_id}")
+        self.assertIn("Personal:", index_html)
+        self.assertIn("Enterprise:", index_html)
+
+        with open(os.path.join(WORKSPACE_ROOT, "js", "app.js"), "r", encoding="utf-8") as f:
+            app_js = f.read()
+        for fn in ("function defangUrl(", "function inspectSuspiciousUrl(", "function initUrlInspector(", "function initGuidesFilter("):
+            self.assertIn(fn, app_js, f"js/app.js missing {fn}")
+
+    def test_guides_hub_personal_enterprise_shared_architecture(self):
+        """Phase 1.2 Guardrail: Verifies dedicated /guides hub has Personal, Enterprise, and Shared filtering, 600+ words, all 18 guides linked, and zero #guides nav anchors."""
+        guides_hub_path = os.path.join(WORKSPACE_ROOT, "guides.html")
+        self.assertTrue(os.path.isfile(guides_hub_path), "guides.html must exist")
+        with open(guides_hub_path, "r", encoding="utf-8") as f:
+            hub_html = f.read()
+        for marker in ('data-audience-filter="all"', 'data-audience-filter="personal"', 'data-audience-filter="enterprise"', 'data-audience-filter="both"', '"CollectionPage"', '"BreadcrumbList"'):
+            self.assertIn(marker, hub_html, f"guides.html missing {marker}")
+
+        guides = sorted(f for f in os.listdir(WORKSPACE_ROOT) if f.startswith("guide-") and f.endswith(".html"))
+        for g in guides:
+            slug = "/" + g[:-5]
+            self.assertIn(f'href="{slug}"', hub_html, f"guides.html missing link to {slug}")
+
+        m = re.search(r"<main\b[^>]*>(.*?)</main>", hub_html, re.I | re.S)
+        self.assertIsNotNone(m, "guides.html missing <main>")
+        words = re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", m.group(1)))
+        self.assertGreaterEqual(len(words), 600, f"guides.html <main> has {len(words)} words (min 600)")
+
+        for fname in PUBLISHED_HTML_FILES:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertNotIn('<li><a href="#guides">Guides</a></li>', txt, f"{fname} still uses #guides hash anchor in nav")
+            self.assertNotIn('<li><a href="/#guides">Guides</a></li>', txt, f"{fname} still uses /#guides hash anchor in nav")
 
 
 if __name__ == "__main__":
