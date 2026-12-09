@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ScamShield Lab Guides: Personal &amp; Enterprise Threat Library</title>
 
-  <meta name="description" content="Browse 18 investigative fraud guides organized by Personal &amp; Family, Enterprise &amp; Workplace, and shared phishing, quishing, and AI voice threats.">
+  <meta name="description" content="Browse 20 investigative fraud guides organized by Personal &amp; Family, Enterprise &amp; Workplace, and shared phishing, quishing, and AI voice threats.">
   <meta name="keywords" content="scam guides, personal fraud defense, enterprise cybersecurity threats, phishing links, quishing, AI voice cloning, deepfake wire fraud, ScamShield Lab">
   <meta name="author" content="ScamShield Lab Research">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -178,21 +178,34 @@
       <!-- Interactive Audience Filter & Live Search -->
       <div class="guides-hub-controls" role="region" aria-label="Filter Threat Guides">
         <div class="audience-filter-group" role="group" aria-label="Filter guides by audience">
-          <button type="button" class="audience-filter-btn active" data-audience-filter="all" aria-pressed="true">All Guides (18)</button>
-          <button type="button" class="audience-filter-btn" data-audience-filter="personal" aria-pressed="false">Personal &amp; Family (18)</button>
-          <button type="button" class="audience-filter-btn" data-audience-filter="enterprise" aria-pressed="false">Enterprise &amp; Workplace (7)</button>
+          <button type="button" class="audience-filter-btn active" data-audience-filter="all" aria-pressed="true">All Guides (20)</button>
+          <button type="button" class="audience-filter-btn" data-audience-filter="personal" aria-pressed="false">Personal &amp; Family (19)</button>
+          <button type="button" class="audience-filter-btn" data-audience-filter="enterprise" aria-pressed="false">Enterprise &amp; Workplace (8)</button>
           <button type="button" class="audience-filter-btn" data-audience-filter="both" aria-pressed="false">Shared Vectors Only (7)</button>
         </div>
         <label for="guidesHubSearch" class="skip-link">Search guides by keyword</label>
-        <input type="search" id="guidesHubSearch" class="guides-hub-search" placeholder="Search threats (e.g., phishing, deepfake, IRS, SIM)..." autocomplete="off">
+        <input type="search" id="guidesHubSearch" class="guides-hub-search" placeholder="Search threats (e.g., BEC, USPS 9205, phishing, deepfake)..." autocomplete="off">
       </div>
 
       <p id="guidesVisibleCount" role="status" aria-live="polite" style="font-family: var(--font-mono); font-size: 0.84rem; color: #94A3B8; margin: 0 0 0.5rem;">
-        Showing 18 of 18 investigative guides
+        Showing 20 of 20 investigative guides
       </p>
 
-      <!-- All 18 Canonical Guides Grid -->
+      <!-- All 20 Canonical Guides Grid -->
       <section class="guides-hub-grid" aria-label="Published Threat Investigations">
+
+        <!-- DEDICATED ENTERPRISE & WORKPLACE (1) -->
+        <article class="hub-guide-card" data-audience="enterprise">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge enterprise">Enterprise &amp; Workplace</span>
+              <span class="audience-badge enterprise">BEC &amp; Wire Fraud</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-bec-wire-fraud">Business Email Compromise (BEC) &amp; Vendor Invoice Wire Fraud</a></h3>
+            <p class="hub-card-desc">Forensic playbook on hijacked supplier email threads, hidden mailbox forwarding rules, ACH routing-number change traps, and the FBI IC3 72-hour wire recall window.</p>
+          </div>
+          <a href="/guide-bec-wire-fraud" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
 
         <!-- SHARED PERSONAL & ENTERPRISE (7) -->
         <article class="hub-guide-card" data-audience="both">
@@ -279,7 +292,19 @@
           <a href="/guide-bank-impersonation" class="hub-card-link">Read Forensic Teardown &rarr;</a>
         </article>
 
-        <!-- PERSONAL & FAMILY (11) -->
+        <!-- PERSONAL & FAMILY (12) -->
+        <article class="hub-guide-card" data-audience="personal">
+          <div>
+            <div class="hub-card-badges">
+              <span class="audience-badge personal">Personal &amp; Family</span>
+              <span class="audience-badge personal">Live Script Teardown</span>
+            </div>
+            <h3 class="hub-card-title"><a href="/guide-usps-9205-text-scam">USPS 9205 'Incomplete Address' Text Scam ('Reply Y' Trap)</a></h3>
+            <p class="hub-card-desc">Word-for-word teardown of the Smishing Triad USPS 9205 iMessage wave, why scammers ask you to reply Y to unlock Apple's link filter, and USPIS reporting steps.</p>
+          </div>
+          <a href="/guide-usps-9205-text-scam" class="hub-card-link">Read Forensic Teardown &rarr;</a>
+        </article>
+
         <article class="hub-guide-card" data-audience="personal">
           <div>
             <div class="hub-card-badges">
