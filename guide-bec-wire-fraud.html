@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Email Compromise &amp; Vendor Wire Fraud | ScamShield Lab</title>
+
+  <meta name="description" content="Forensic teardown of Business Email Compromise (BEC), compromised vendor invoice threads, ACH routing traps, and FBI IC3 72-hour wire recall steps.">
+  <meta name="keywords" content="business email compromise, BEC wire fraud, vendor invoice hijacking, ACH routing number scam, reply-to spoofing, FBI IC3 kill chain, enterprise fraud defense, ScamShield Lab">
+  <meta name="author" content="ScamShield Lab Research">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://scamshieldlab.com/guide-bec-wire-fraud">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ScamShield Lab - AI Forensic Analyzer">
+  <meta property="og:title" content="Business Email Compromise &amp; Vendor Wire Fraud | ScamShield Lab">
+  <meta property="og:description" content="How attackers hijack live supplier email threads to divert ACH and wire payments, plus dual-control verification and 72-hour recall steps.">
+  <meta property="og:url" content="https://scamshieldlab.com/guide-bec-wire-fraud">
+  <meta property="og:image" content="https://scamshieldlab.com/assets/images/bec-wire-fraud-guide.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Business Email Compromise &amp; Vendor Wire Fraud | ScamShield Lab">
+  <meta name="twitter:description" content="Forensic teardown of vendor invoice hijacking, mailbox forwarding rules, and enterprise wire fraud defense.">
+  <meta name="twitter:image" content="https://scamshieldlab.com/assets/images/bec-wire-fraud-guide.jpg">
+
+  <!-- Schema.org Article Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Business Email Compromise (BEC) & Vendor Invoice Wire Fraud: Forensic Playbook",
+    "description": "Forensic teardown of compromised vendor email threads, hidden mailbox forwarding rules, ACH routing-change lures, and FBI IC3 wire recall procedures.",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": {
+      "@type": "Person",
+      "name": "Hemendra K."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ScamShield Lab - AI Forensic Analyzer",
+      "url": "https://scamshieldlab.com/"
+    },
+    "mainEntityOfPage": "https://scamshieldlab.com/guide-bec-wire-fraud"
+  }
+  </script>
+
+  <!-- Rich Snippet Structured Data: BreadcrumbList & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://scamshieldlab.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://scamshieldlab.com/guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Business Email Compromise (BEC) & Vendor Invoice Wire Fraud: Forensic Playbook",
+            "item": "https://scamshieldlab.com/guide-bec-wire-fraud"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can a fraudulent vendor payment email come from our real supplier's actual email address?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In vendor email compromise attacks, criminals first break into your supplier's genuine Microsoft 365 or Google Workspace mailbox via phishing, set up hidden inbox rules to intercept replies, and send altered PDF invoices directly from the real corporate address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the FBI IC3 Financial Fraud Kill Chain window for recovering a fraudulent business wire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Finance teams have roughly 24 to 72 hours after a fraudulent domestic or international wire to notify their originating bank's wire-recall desk and submit an emergency IC3.gov complaint so federal partners can request a freeze on the receiving mule account."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Security Standards Compliance (Rule 2) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://www.googletagservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.googleadservices.com;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Cache Invalidation -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Performance Preconnect & Zero-Shift Font Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- High-Priority LCP Image Preload -->
+  <link rel="preload" as="image" href="assets/images/bec-wire-fraud-guide.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Google AdSense Verification & Auto-Ads Script -->
+  <meta name="google-adsense-account" content="ca-pub-7565560894775775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7565560894775775" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261208-url-guides">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <script src="config.js?v=20261208-url-guides" defer></script>
+
+  <style>
+    .article-container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .article-header { margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 2rem; }
+    .article-featured-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-glow); margin-bottom: 2.5rem; background: rgba(15, 23, 42, 0.6); }
+    .article-content h2 { font-family: var(--font-heading); font-size: 1.75rem; margin: 2.5rem 0 1rem; color: var(--text-main); }
+    .article-content h3 { font-family: var(--font-heading); font-size: 1.3rem; margin: 1.75rem 0 0.75rem; color: var(--color-primary); }
+    .article-content p { font-size: 1.04rem; color: #CBD5E1; margin-bottom: 1.25rem; line-height: 1.8; }
+    .forensic-box { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.25); border-left: 4px solid var(--color-primary); padding: 1.25rem 1.45rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; }
+    .forensic-box h4 { margin: 0 0 0.55rem; color: #F8FAFC; font-size: 1.05rem; }
+    .forensic-box p { margin-bottom: 0.6rem; font-size: 0.96rem; }
+    .red-flag-card { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; padding: 1.1rem 1.3rem; margin-bottom: 0.9rem; }
+    .red-flag-card h4 { margin: 0 0 0.4rem; color: #FCA5A5; font-size: 1.02rem; }
+    .red-flag-card p { margin: 0; font-size: 0.95rem; color: #E2E8F0; }
+    .citation-list { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; font-size: 0.92rem; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <aside class="site-ticker" aria-label="Live Threat Intelligence Terminal">
+    <div class="container ticker-wrap">
+      <div class="ticker-badge intel-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>Intel Feed</span>
+      </div>
+      <div class="ticker-viewport" id="liveThreatTicker" role="status" aria-live="polite">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #94A3B8;">Connecting to telemetry feed...</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="ScamShield Lab Home">
+        <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="36" height="36" decoding="async">
+        <div class="brand-text-col">
+          <span class="brand-main-title">ScamShield<span class="brand-lab-accent">Lab</span></span>
+          <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="main-nav">
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="/#analyzer">Scanner</a></li>
+          <li><a href="/quiz">Spot the Fake</a></li>
+          <li><a href="/family-safe-word">Safe Word Kit</a></li>
+          <li><a href="/incident-response" style="color: #EF4444; font-weight: 700;">🚨 Got Scammed?</a></li>
+          <li><a href="/#threat-radar">Threat Radar</a></li>
+          <li><a href="/guides" class="active">Guides</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/#analyzer" class="nav-cta-btn">
+          <span class="pulse-beacon" aria-hidden="true"></span>
+          <span>Instant Scan</span>
+        </a>
+        <button type="button" class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Toggle Navigation Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="article-container">
+      <header class="article-header">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 1rem;">
+          <span class="audience-badge enterprise">Enterprise &amp; Workplace</span>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-primary);">FORENSIC CASEBOOK &bull; UPDATED DEC 2026 &bull; 7 MIN READ</span>
+        </div>
+        <h1 style="font-size: clamp(1.9rem, 3.8vw, 2.65rem); line-height: 1.2; margin: 0 0 1rem; color: #F8FAFC;">
+          Business Email Compromise (BEC) &amp; Vendor Invoice Wire Fraud: Forensic Playbook
+        </h1>
+        <p style="font-size: 1.1rem; color: #CBD5E1; line-height: 1.65; margin: 0;">
+          Unlike noisy ransomware attacks that encrypt servers, Business Email Compromise operates silently inside live accounts-payable threads. Financial losses tracked by the FBI Internet Crime Complaint Center (IC3) exceed $2.7 billion annually because criminals hijack genuine vendor relationships rather than sending crude spam.
+        </p>
+      </header>
+
+      <picture>
+        <source srcset="assets/images/bec-wire-fraud-guide.webp" type="image/webp">
+        <img src="assets/images/bec-wire-fraud-guide.jpg" alt="Editorial illustration of an intercepted corporate invoice, spoofed email domain shield, and protected wire-transfer vault" class="article-featured-img" width="900" height="506" fetchpriority="high" decoding="async">
+      </picture>
+
+      <div class="article-content">
+        <h2><span>🔍</span> Anatomy of a Compromised Vendor Invoice Thread</h2>
+        <p>
+          Many small businesses and mid-market finance departments assume BEC requires a clumsy fake Gmail account pretending to be the CEO. In reality, the highest-dollar enterprise losses stem from <strong>Vendor Email Compromise (VEC)</strong>, where an attacker first breaches an external supplier's real Microsoft 365 or Google Workspace mailbox using a reverse-proxy phishing link or stolen OAuth session token.
+        </p>
+        <p>
+          Once inside the supplier's inbox, the adversary does not immediately send fraud messages. Instead, they spend two to four weeks silently searching sent folders for terms such as <em>"remittance"</em>, <em>"wire instructions"</em>, <em>"Net-30"</em>, and <em>"aging report"</em>. When they spot a legitimate $45,000 to $400,000 invoice approaching its due date, they register a lookalike domain one letter off from the supplier's real domain (for example, swapping an <code>m</code> for <code>rn</code>) or reply directly inside the active thread from the hijacked account.
+        </p>
+        <p>
+          To keep the real vendor's billing specialist completely blind to the conversation, the intruder creates a hidden Exchange or Gmail forwarding rule that automatically moves any incoming reply containing the customer's name or the word <em>"payment"</em> straight into the <em>RSS Feeds</em> or <em>Deleted Items</em> folder. The finance clerk at the paying company sees a familiar thread, accurate purchase-order numbers, and authentic PDF letterhead — with only the ACH routing and account numbers quietly swapped to a money-mule bank account.
+        </p>
+
+        <div class="forensic-box">
+          <h4>Sanitized Real-World Lure Artifact: The 'Audit / Banking Transition' Remittance Swap</h4>
+          <p style="font-family: var(--font-mono); font-size: 0.88rem; color: #FDE68A; background: rgba(7, 11, 20, 0.85); padding: 0.9rem; border-radius: 6px; line-height: 1.6;">
+            <strong>From:</strong> Sarah Chen &lt;billing@apex-industrial-supply[.]com&gt;<br>
+            <strong>Reply-To:</strong> accounting@apex-industrialsupply-remit[.]com<br>
+            <strong>Subject:</strong> RE: Invoice #INV-88412 (PO #4491) — Updated ACH Treasury Details<br><br>
+            Hi David, following up on Invoice #INV-88412 ($68,420.00) due Friday. Our legacy Wells Fargo treasury account is currently undergoing a routine compliance audit and cannot receive incoming ACH credits this week. Please remit Friday's batch to our newly onboarded clearing account attached on the revised W-9 and PDF invoice. Let me know once scheduled so I can mark PO #4491 settled.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Forensic Breakdown:</strong> Notice three classic BEC signatures working together: (1) a legitimate invoice and purchase-order number harvested from a compromised mailbox, (2) a mismatched <code>Reply-To</code> lookalike domain that routes your questions directly to the attacker, and (3) a plausible <em>"compliance audit"</em> pretext explaining why the bank routing number changed abruptly.
+          </p>
+        </div>
+
+        <h2><span>🚩</span> Five High-Confidence BEC Red Flags for Accounts Payable</h2>
+        <div class="red-flag-card">
+          <h4>🚨 Sudden Routing-Number Changes Citing 'Audit' or 'Treasury Migration'</h4>
+          <p>Established B2B vendors rarely switch commercial clearing banks overnight with zero prior account-manager notice. Treat any emailed PDF claiming an existing bank account is temporarily frozen for an audit as a mandatory callback trigger.</p>
+        </div>
+        <div class="red-flag-card">
+          <h4>🚨 Silent Lookalike Domains &amp; Mismatched Reply-To Headers</h4>
+          <p>Always expand the full sender header rather than trusting the display name. Attackers frequently register pluralized or hyphenated sibling domains (<code>vendor-billing.com</code> instead of <code>vendor.com</code>) that pass SPF and DKIM checks because the criminal legitimately owns the lookalike domain.</p>
+        </div>
+        <div class="red-flag-card">
+          <h4>🚨 Artificial End-of-Day Wire Cutoffs &amp; Secrecy Framing</h4>
+          <p>Executive-impersonation BEC emails routinely arrive at 4:15 PM on a Friday claiming the CEO is boarding a flight or finalizing a confidential acquisition and needs a wire released before the Federal Reserve cutoff window closes.</p>
+        </div>
+        <div class="red-flag-card">
+          <h4>🚨 Suspicious Inbox Forwarding Rules &amp; Impossible-Travel Logins</h4>
+          <p>IT administrators investigating suspected BEC should audit Exchange Online and Google Workspace logs for newly created auto-delete rules, external forwarding addresses, and foreign-IP IMAP or OAuth sign-ins.</p>
+        </div>
+        <div class="red-flag-card">
+          <h4>🚨 Pushback Against Live Voice Callback Verification</h4>
+          <p>When an accounts-payable clerk asks to verify new banking details by phone, criminals invent excuses—claiming their office line is down, they are in an airport lounge, or they can only communicate by email or WhatsApp.</p>
+        </div>
+
+        <h2><span>📊</span> Legitimate Vendor Update vs. BEC Hijack Signatures</h2>
+        <div style="overflow-x: auto; margin: 1.5rem 0;">
+          <table style="width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.92rem;">
+            <thead>
+              <tr style="background: rgba(30, 41, 59, 0.92); color: #F8FAFC; text-align: left;">
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Control Checkpoint</th>
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Verified Vendor Process</th>
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">BEC Compromise Indicator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Callback Number Source</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Confirmed via phone number stored in ERP vendor master file from initial onboarding</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Relies on phone number printed inside the newly emailed PDF or email signature</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Receiving Bank Profile</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Commercial bank matching vendor's legal business entity and state of incorporation</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">Unrelated fintech neobanks, personal checking accounts, or out-of-state shell LLCs</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Email Headers (DMARC / Reply-To)</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>From</code>, <code>Return-Path</code>, and <code>Reply-To</code> align on exact supplier domain</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>Reply-To</code> silently diverts to lookalike domain or free webmail provider</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem;"><strong>Payment Approval Policy</strong></td>
+                <td style="padding: 0.8rem 1rem;">Dual-control release requiring separate initiator and treasury approver</td>
+                <td style="padding: 0.8rem 1rem;">Single-person rushed release bypassing vendor-master cooling period</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2><span>🛡️</span> Enterprise Defense Controls &amp; 72-Hour Wire Recall Playbook</h2>
+        <p>
+          Preventing BEC does not require expensive security appliances; it relies on combining cryptographic email controls with unbreakable financial workflow rules:
+        </p>
+        <div class="forensic-box">
+          <h4>1. Mandate Out-of-Band Callback Verification Using Stored ERP Numbers</h4>
+          <p style="margin-bottom: 0;">Establish a strict policy that no vendor bank account or ACH routing number may be edited in your accounting software until an AP specialist calls the supplier using a <strong>previously verified phone number from the original signed contract</strong>—never a phone number listed in the change-request email. Pair this with a mandatory 48-hour vendor-master cooling period before large wires can execute.</p>
+        </div>
+        <div class="forensic-box">
+          <h4>2. Enforce DMARC (<code>p=reject</code>), External Banners &amp; FIDO2 Hardware Keys</h4>
+          <p style="margin-bottom: 0;">Configure SPF, DKIM, and DMARC at <code>p=reject</code> to block exact-domain spoofing, display unmistakable external-sender warning banners on inbound mail, and require phishing-resistant FIDO2 security keys or passkeys for every finance, payroll, and executive mailbox. You can also test suspicious vendor invoice URLs locally in our <a href="/#analyzer" style="color: var(--color-primary); text-decoration: underline;">Suspicious URL &amp; Link Inspector</a> before opening them.</p>
+        </div>
+        <div class="forensic-box">
+          <h4>3. Execute the FBI IC3 Financial Fraud Kill Chain (Within 24–72 Hours)</h4>
+          <p style="margin-bottom: 0;">If a fraudulent wire or ACH batch has already been transmitted, speed determines recovery odds. Immediately phone your originating bank's wire-fraud desk to issue a SWIFT/Fedwire recall request, then file an emergency report at <a href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary);">ic3.gov</a> with the exact wire amount, transaction date, originating and beneficiary account numbers, routing codes, and SWIFT references so the FBI Recovery Asset Team (RAT) can request an immediate hold on the receiving account.</p>
+        </div>
+
+        <!-- YMYL Author & Peer-Review E-E-A-T Attribution Bar -->
+        <aside aria-label="Author and Peer Review Credentials" style="margin: 2rem 0 1.25rem; padding: 1rem 1.25rem; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 10px; font-size: 0.88rem; color: #CBD5E1; line-height: 1.6;">
+          <strong style="color: var(--color-primary);">🛡️ Verified YMYL Cybersecurity Research:</strong> Authored by <strong>Hemendra K.</strong> (IAM &amp; Zero-Trust Specialist) &bull; Peer-reviewed by <strong>Dr. Priyanka Ameta</strong> (AI Research).
+          <span style="display: block; margin-top: 0.45rem;">
+            <a href="/about" style="color: var(--color-primary); text-decoration: underline; margin-right: 1rem;">Research Team</a>
+            <a href="/editorial-policy" style="color: var(--color-primary); text-decoration: underline; margin-right: 1rem;">Editorial Policy</a>
+            <a href="/how-we-score" style="color: var(--color-primary); text-decoration: underline;">Scoring Engine</a>
+          </span>
+        </aside>
+
+        <div class="citation-list">
+          <h4 style="color: var(--text-main); margin: 0 0 0.75rem;">Primary Regulatory &amp; Forensic Citations:</h4>
+          <ol style="padding-left: 1.25rem; line-height: 1.7; margin: 0;">
+            <li><strong>FBI Internet Crime Complaint Center (IC3):</strong> <em>Business Email Compromise (BEC) Annual Loss Telemetry &amp; Recovery Asset Team (RAT) Kill Chain Guidance</em>.</li>
+            <li><strong>FinCEN (Financial Crimes Enforcement Network):</strong> <em>Advisory FIN-2019-A005: Updated Advisory on Email Compromise Fraud Schemes Targeting Vulnerable Business Processes</em>.</li>
+            <li><strong>CISA &amp; NIST SP 800-63B:</strong> <em>Phishing-Resistant Multi-Factor Authentication &amp; Cloud Mailbox Hardening Benchmarks</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
+      <section class="guide-faq-section" aria-label="Frequently Asked Questions" style="margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+        <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Frequently Asked Questions</h2>
+        <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+          <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">How can a fraudulent vendor payment email come from our real supplier's actual email address?</summary>
+          <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">In vendor email compromise attacks, criminals first break into your supplier's genuine Microsoft 365 or Google Workspace mailbox via phishing, set up hidden inbox rules to intercept replies, and send altered PDF invoices directly from the real corporate address.</p>
+        </details>
+        <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+          <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">What is the FBI IC3 Financial Fraud Kill Chain window for recovering a fraudulent business wire?</summary>
+          <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Finance teams have roughly 24 to 72 hours after a fraudulent domestic or international wire to notify their originating bank's wire-recall desk and submit an emergency IC3.gov complaint so federal partners can request a freeze on the receiving mule account.</p>
+        </details>
+      </section>
+
+      <!-- Related Threat Investigations (Internal Cross-Linking) -->
+      <section aria-label="Related Threat Investigations" style="margin-top: 2.75rem; padding-top: 2rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+        <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Related Threat Investigations</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-deepfake-video" style="color: #F8FAFC; text-decoration: none;">Spotting Live Deepfake Video Calls on Zoom &amp; Teams</a></h3>
+            </div>
+            <a href="/guide-deepfake-video" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-phishing" style="color: #F8FAFC; text-decoration: none;">How Reverse-Proxy AiTM Phishing Bypasses 2FA</a></h3>
+            </div>
+            <a href="/guide-phishing" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 1.02rem; margin: 0 0 0.5rem; line-height: 1.4;"><a href="/guide-quishing" style="color: #F8FAFC; text-decoration: none;">QR Code 'Quishing' Forensics &amp; Corporate MFA Traps</a></h3>
+            </div>
+            <a href="/guide-quishing" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="32" height="32" loading="lazy" decoding="async">
+            <div class="brand-text-col">
+              <span class="brand-main-title" style="font-size: 1.15rem;">ScamShield<span class="brand-lab-accent">Lab</span></span>
+              <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Independent global public cyber defense platform delivering zero-storage heuristic threat analysis and research-backed scam education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Defense Tools</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/#analyzer">AI Message &amp; URL Inspector</a></li>
+            <li><a href="/guides">Personal &amp; Enterprise Guides</a></li>
+            <li><a href="/quiz">Spot the Fake Quiz</a></li>
+            <li><a href="/family-safe-word">Family Safe Word Kit</a></li>
+            <li><a href="/incident-response">Emergency Incident Playbook</a></li>
+            <li><a href="/how-we-score">How We Score Algorithm</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Enterprise &amp; Shared Guides</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/guide-bec-wire-fraud">BEC &amp; Vendor Wire Fraud</a></li>
+            <li><a href="/guide-phishing">Phishing &amp; 2FA Bypasses</a></li>
+            <li><a href="/guide-quishing">QR Code Phishing (Quishing)</a></li>
+            <li><a href="/guide-deepfake-video">Deepfake Video Wire Fraud</a></li>
+            <li><a href="/guide-remote-access-scams">Remote Access Takeovers</a></li>
+            <li><a href="/guide-sim-swapping">SIM Swapping Defense</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal &amp; Trust</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/about">About ScamShield Lab</a></li>
+            <li><a href="/editorial-policy">Editorial Standards &amp; E-E-A-T</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href=".well-known/security.txt">Security.txt (RFC 9116)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 ScamShield Lab - AI Forensic Analyzer. All rights reserved. Built for global public cyber defense.</div>
+        <div>
+          <span>Zero-Trust Protocol Active</span> &bull;
+          <a href="/privacy" style="color: var(--text-faint);">Privacy</a> &bull;
+          <a href="/terms" style="color: var(--text-faint);">Terms &amp; Disclosures</a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Notice &amp; Non-Affiliation:</strong> ScamShield Lab - AI Forensic Analyzer (scamshieldlab.com) is an independent cybersecurity awareness and educational platform. It is not affiliated with, sponsored by, or connected to the Government of Singapore, GovTech Singapore, the National Crime Prevention Council (NCPC), or the official Singapore mobile application at scamshield.gov.sg.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/threat-data.js?v=20261208-url-guides"></script>
+  <script src="js/app.js?v=20261208-url-guides"></script>
+</body>
+</html>

@@ -43,6 +43,8 @@ PUBLISHED_HTML_FILES = [
     "guide-romance-investment-recovery.html",
     "guide-medicare-healthcare-scams.html",
     "guide-irs-tax-impersonation.html",
+    "guide-bec-wire-fraud.html",
+    "guide-usps-9205-text-scam.html",
     "about.html",
     "editorial-policy.html",
     "contact.html",
