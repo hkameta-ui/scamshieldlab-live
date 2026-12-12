@@ -4082,6 +4082,26 @@ main[id] {
   border: 1px solid rgba(56, 189, 248, 0.3);
   border-radius: var(--radius-lg);
   padding: 1.4rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@keyframes urlResultPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.65), 0 0 28px rgba(0, 242, 254, 0.35);
+    border-color: #00F2FE;
+  }
+  65% {
+    box-shadow: 0 0 0 10px rgba(0, 242, 254, 0), 0 0 22px rgba(0, 242, 254, 0.22);
+    border-color: rgba(0, 242, 254, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+}
+
+.url-report-card.result-highlight {
+  animation: urlResultPulse 1.15s ease-out;
 }
 
 .url-report-header {

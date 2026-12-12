@@ -1931,6 +1931,17 @@ function initUrlInspector() {
       </div>
     `;
     resultsEl.hidden = false;
+
+    // Trigger unmistakable visual highlight pulse & smooth scroll to result card
+    const reportCard = resultsEl.querySelector(".url-report-card");
+    if (reportCard) {
+      reportCard.classList.remove("result-highlight");
+      void reportCard.offsetWidth;
+      reportCard.classList.add("result-highlight");
+    }
+    const yOffset = -95;
+    const targetY = resultsEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
   }
 
   document.querySelectorAll(".url-preset-chip").forEach(chip => {
