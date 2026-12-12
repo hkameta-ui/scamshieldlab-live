@@ -21,6 +21,7 @@ WORKSPACE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLISHED_HTML_FILES = [
     "index.html",
     "guides.html",
+    "url-checker.html",
     "how-we-score.html",
     "family-safe-word.html",
     "incident-response.html",

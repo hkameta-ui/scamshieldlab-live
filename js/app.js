@@ -1843,26 +1843,31 @@ function initUrlInspector() {
   const samplePreview = document.getElementById("sampleForensicPreview");
   const textResults = document.getElementById("analyzerResults");
 
-  if (!tabText || !tabUrl || !panelText || !panelUrl) return;
+  const urlSamplePreview = document.getElementById("urlSampleForensicPreview");
 
-  function switchMode(mode) {
-    const isUrl = mode === "url";
-    tabText.classList.toggle("active", !isUrl);
-    tabUrl.classList.toggle("active", isUrl);
-    tabText.setAttribute("aria-selected", String(!isUrl));
-    tabUrl.setAttribute("aria-selected", String(isUrl));
-    panelText.hidden = isUrl;
-    panelUrl.hidden = !isUrl;
-    if (samplePreview) samplePreview.style.display = isUrl ? "none" : "";
-    if (textResults && isUrl) textResults.style.display = "none";
+  if (!urlInput && (!tabText || !tabUrl)) return;
+
+  if (tabText && tabUrl && panelText && panelUrl) {
+    function switchMode(mode) {
+      const isUrl = mode === "url";
+      tabText.classList.toggle("active", !isUrl);
+      tabUrl.classList.toggle("active", isUrl);
+      tabText.setAttribute("aria-selected", String(!isUrl));
+      tabUrl.setAttribute("aria-selected", String(isUrl));
+      panelText.hidden = isUrl;
+      panelUrl.hidden = !isUrl;
+      if (samplePreview) samplePreview.style.display = isUrl ? "none" : "";
+      if (textResults && isUrl) textResults.style.display = "none";
+    }
+
+    tabText.addEventListener("click", () => switchMode("text"));
+    tabUrl.addEventListener("click", () => switchMode("url"));
   }
-
-  tabText.addEventListener("click", () => switchMode("text"));
-  tabUrl.addEventListener("click", () => switchMode("url"));
 
   function renderUrlReport(rawUrl) {
     const report = inspectSuspiciousUrl(rawUrl);
     if (!report || !resultsEl) return;
+    if (urlSamplePreview) urlSamplePreview.style.display = "none";
 
     const isEnterprise = report.audience.toLowerCase().includes("enterprise");
     const reportingTip = isEnterprise
@@ -1926,6 +1931,17 @@ function initUrlInspector() {
       </div>
     `;
     resultsEl.hidden = false;
+
+    // Trigger unmistakable visual highlight pulse & smooth scroll to result card
+    const reportCard = resultsEl.querySelector(".url-report-card");
+    if (reportCard) {
+      reportCard.classList.remove("result-highlight");
+      void reportCard.offsetWidth;
+      reportCard.classList.add("result-highlight");
+    }
+    const yOffset = -95;
+    const targetY = resultsEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+    window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
   }
 
   document.querySelectorAll(".url-preset-chip").forEach(chip => {
@@ -1962,6 +1978,7 @@ function initUrlInspector() {
         resultsEl.hidden = true;
         resultsEl.innerHTML = "";
       }
+      if (urlSamplePreview) urlSamplePreview.style.display = "";
       document.querySelectorAll(".url-preset-chip").forEach(c => c.classList.remove("active"));
       urlInput.focus();
     });
