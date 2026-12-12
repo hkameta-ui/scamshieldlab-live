@@ -1917,6 +1917,19 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             self.assertTrue(found_bc, f"{g} missing BreadcrumbList JSON-LD")
             self.assertTrue(found_faq, f"{g} missing FAQPage JSON-LD")
 
+    def test_dedicated_url_checker_page_ready(self):
+        """Standalone /url-checker Guardrail: Verifies url-checker.html has 600+ words, interactive IDs, pre-rendered sample preview, and WebApplication/BreadcrumbList/FAQPage JSON-LD."""
+        p = os.path.join(WORKSPACE_ROOT, "url-checker.html")
+        self.assertTrue(os.path.isfile(p), "url-checker.html must exist")
+        with open(p, "r", encoding="utf-8") as f:
+            txt = f.read()
+        for token in ('id="urlInspectorInput"', 'id="inspectUrlBtn"', 'id="clearUrlBtn"', 'id="urlInspectorResults"', 'id="urlSampleForensicPreview"', '"WebApplication"', '"BreadcrumbList"', '"FAQPage"'):
+            self.assertIn(token, txt, f"url-checker.html missing {token}")
+        m = re.search(r"<main\b[^>]*>(.*?)</main>", txt, re.I | re.S)
+        self.assertIsNotNone(m, "url-checker.html missing <main>")
+        words = re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", m.group(1)))
+        self.assertGreaterEqual(len(words), 600, f"url-checker.html <main> has {len(words)} words (min 600)")
+
 
 if __name__ == "__main__":
 

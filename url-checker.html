@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Suspicious URL &amp; Phishing Link Checker | ScamShield Lab</title>
+
+  <meta name="description" content="Check suspicious links, lookalike domains, and shortened URLs locally in your browser. Zero outbound requests, instant defanging by ScamShield Lab.">
+  <meta name="keywords" content="suspicious URL checker, phishing link scanner, check link safety free, lookalike domain detector, defang URL online, punycode homoglyph checker, ScamShield Lab">
+  <meta name="author" content="ScamShield Lab Research">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://scamshieldlab.com/url-checker">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScamShield Lab - AI Forensic Analyzer">
+  <meta property="og:title" content="Free Suspicious URL &amp; Phishing Link Checker | ScamShield Lab">
+  <meta property="og:description" content="Inspect suspicious SMS, email, and QR links locally in your browser without ever visiting the destination. Detects Punycode, @-spoofing, and brand lookalikes.">
+  <meta property="og:url" content="https://scamshieldlab.com/url-checker">
+  <meta property="og:image" content="https://scamshieldlab.com/assets/images/hero.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Suspicious URL &amp; Phishing Link Checker | ScamShield Lab">
+  <meta name="twitter:description" content="Defang and inspect phishing URLs locally in your browser with zero outbound requests.">
+  <meta name="twitter:image" content="https://scamshieldlab.com/assets/images/hero.jpg">
+
+  <!-- Structured Data: WebApplication, BreadcrumbList & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://scamshieldlab.com/url-checker#app",
+        "name": "ScamShield Lab Suspicious URL & Lookalike Domain Checker",
+        "url": "https://scamshieldlab.com/url-checker",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "All (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "In-browser client-side URL analyzer that defangs suspicious links and evaluates Punycode homoglyphs, @-credential spoofing, URL shorteners, and brand lookalike domains with zero network requests."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://scamshieldlab.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Suspicious URL Checker",
+            "item": "https://scamshieldlab.com/url-checker"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does checking a suspicious link here actually visit or open the scam website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The ScamShield Lab URL Checker parses the pasted text strictly inside your local browser memory using JavaScript. Zero outbound HTTP requests, DNS lookups, or page loads are made to the inspected link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does 'defanging' a phishing URL mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Defanging converts a live link such as https://usps-redelivery.top into a harmless text string like hxxps://usps-redelivery[.]top so you can safely paste it into an IT helpdesk ticket or family chat without anyone accidentally clicking it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can a phishing link show a real brand name like microsoftonline.com at the start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attackers stack fake subdomains in front of a disposable root domain—such as login.microsoftonline.com.auth-reset.icu—or place a trusted brand before an @ symbol so mobile address bars hide the real destination domain on the far right."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Security Standards Compliance (Rule 2) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://www.googletagservices.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.googleadservices.com https://cloudflareinsights.com; frame-src 'self' https://*.googlesyndication.com https://*.adtrafficquality.google https://*.google.com https://*.doubleclick.net https://*.googleadservices.com;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Cache Invalidation -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Performance Preconnect & Zero-Shift Font Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- Google AdSense Verification & Auto-Ads Script -->
+  <meta name="google-adsense-account" content="ca-pub-7565560894775775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7565560894775775" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261212-url-checker">
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <script src="config.js?v=20261212-url-checker" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <aside class="site-ticker" aria-label="Live Threat Intelligence Terminal">
+    <div class="container ticker-wrap">
+      <div class="ticker-badge intel-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>Intel Feed</span>
+      </div>
+      <div class="ticker-viewport" id="liveThreatTicker" role="status" aria-live="polite">
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #94A3B8;">Connecting to telemetry feed...</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="ScamShield Lab Home">
+        <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="36" height="36" decoding="async">
+        <div class="brand-text-col">
+          <span class="brand-main-title">ScamShield<span class="brand-lab-accent">Lab</span></span>
+          <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="main-nav">
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="/#analyzer">Scanner</a></li>
+          <li><a href="/url-checker" class="active">URL Checker</a></li>
+          <li><a href="/quiz">Spot the Fake</a></li>
+          <li><a href="/family-safe-word">Safe Word Kit</a></li>
+          <li><a href="/incident-response" style="color: #EF4444; font-weight: 700;">🚨 Got Scammed?</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/#analyzer" class="nav-cta-btn">
+          <span class="pulse-beacon" aria-hidden="true"></span>
+          <span>Message Scan</span>
+        </a>
+        <button type="button" class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Toggle Navigation Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section-wrapper">
+    <div class="container" style="max-width: 980px;">
+      <div class="section-header" style="text-align: left; margin-left: 0; max-width: 900px;">
+        <span class="section-tag">Free In-Browser Security Tool &bull; Personal &amp; Enterprise</span>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 2.85rem); margin-bottom: 0.75rem;">
+          Suspicious URL &amp; Phishing Link Checker
+        </h1>
+        <p class="section-description" style="margin: 0; max-width: 820px;">
+          Paste any unfamiliar SMS link, QR code destination, or workplace login URL below. ScamShield Lab dissects its true root domain, checks 9 structural phishing indicators, and generates a safe defanged string locally in your browser without ever connecting to the target website.
+        </p>
+      </div>
+
+      <!-- Interactive Standalone URL Inspector Card -->
+      <section class="analyzer-card" aria-label="Suspicious URL Inspector Tool" style="margin-top: 1.75rem;">
+        <div class="presets-group">
+          <span class="presets-label">Try 1-Click Test Links (Personal &amp; Workplace):</span>
+          <div id="urlPresetsContainer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://usps-redelivery-fee.top/track?id=920589" aria-label="Test Personal USPS Lookalike URL"><span class="chip-dot"></span>📦 Personal: USPS Lookalike</button>
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://chase.com@secure-verify-desk.xyz/login" aria-label="Test Personal Bank @-Spoof URL"><span class="chip-dot"></span>🏦 Personal: Bank @-Spoof</button>
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://login.microsoftonline.com.auth-session-reset.icu/oauth2" aria-label="Test Enterprise Microsoft 365 Subdomain Spoof URL"><span class="chip-dot"></span>🏢 Enterprise: M365 Spoof</button>
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://bit.ly/docusign-urgent-wire-invoice" aria-label="Test Enterprise Masked Shortener URL"><span class="chip-dot"></span>🏢 Enterprise: DocuSign Shortener</button>
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://xn--pypal-4ve.com/signin/verify" aria-label="Test Punycode Homoglyph URL"><span class="chip-dot"></span>🔤 Punycode Homoglyph</button>
+            <button type="button" class="preset-chip url-preset-chip" data-url="https://www.usps.com/manage/" aria-label="Test Official USPS Domain"><span class="chip-dot"></span>🛡️ Official Domain</button>
+          </div>
+        </div>
+
+        <div class="analyzer-input-area">
+          <div class="analyzer-label-row">
+            <label for="urlInspectorInput" class="analyzer-label">Paste Suspicious URL or Domain (Inspected Locally &mdash; Never Visited):</label>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Local Client-Side Parser &bull; Zero Outbound Requests &bull; Zero Logs</span>
+          </div>
+          <input type="text" id="urlInspectorInput" class="url-inspector-input" placeholder="e.g., https://login.microsoftonline.com.auth-reset.icu/oauth2 or usps-track.top/9205" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="analyzer-actions">
+          <button type="button" id="inspectUrlBtn" class="btn btn-primary">
+            <span aria-hidden="true">🔍</span> Inspect URL Safely
+          </button>
+          <button type="button" id="clearUrlBtn" class="btn btn-secondary">Clear</button>
+          <a href="/#analyzer" class="btn btn-secondary">Need to Scan Full SMS/Email Text? &rarr;</a>
+        </div>
+
+        <!-- Live URL Inspection Output -->
+        <div id="urlInspectorResults" class="url-inspector-results" role="region" aria-live="polite" hidden></div>
+
+        <!-- Pre-Rendered Reference Inspection Case (Zero Blank-State on Initial Load) -->
+        <div id="urlSampleForensicPreview" class="url-report-card" style="margin-top: 1.5rem;" role="region" aria-label="Reference URL Inspection Output">
+          <div class="url-report-header">
+            <div>
+              <span class="url-audience-pill">Reference Case &bull; Enterprise &amp; Workplace</span>
+              <h2 class="url-report-title" style="color: #EF4444; margin-top: 0.2rem;">CRITICAL PHISHING RISK &bull; 98/100</h2>
+            </div>
+            <div class="url-defanged-box">
+              <span class="url-defanged-label">Safe Defanged Artifact:</span>
+              <code>hxxps://login[.]microsoftonline[.]com[.]auth-session-reset[.]icu/oauth2</code>
+            </div>
+          </div>
+
+          <div class="url-anatomy-grid">
+            <div class="url-anatomy-cell">
+              <span class="anatomy-k">Registered Root Domain</span>
+              <strong class="anatomy-v">auth-session-reset.icu</strong>
+            </div>
+            <div class="url-anatomy-cell">
+              <span class="anatomy-k">Full Hostname</span>
+              <strong class="anatomy-v">login.microsoftonline.com.auth-session-reset.icu</strong>
+            </div>
+            <div class="url-anatomy-cell">
+              <span class="anatomy-k">TLD / Protocol</span>
+              <strong class="anatomy-v">.icu &bull; HTTPS</strong>
+            </div>
+            <div class="url-anatomy-cell">
+              <span class="anatomy-k">Subdomain Depth</span>
+              <strong class="anatomy-v">3 level(s)</strong>
+            </div>
+          </div>
+
+          <p style="font-size: 0.92rem; color: #CBD5E1; line-height: 1.65; margin: 0;">
+            <strong>Why this reference link scores 98/100:</strong> Even though the address begins with <code>login.microsoftonline.com</code> and uses HTTPS, the browser actually connects to the registered root domain on the far right: <code>auth-session-reset.icu</code>. Combining trusted brand subdomains with a disposable <code>.icu</code> extension is the signature pattern of reverse-proxy AiTM credential harvesters. Paste your own URL above and click <strong>Inspect URL Safely</strong> to replace this reference case.
+          </p>
+        </div>
+      </section>
+
+      <!-- Editorial Deep-Dive: 9 Structural Checks Explained -->
+      <section aria-label="How Our Local URL Forensics Engine Works" style="margin-top: 3rem;">
+        <h2 style="font-size: 1.7rem; color: #F8FAFC; margin-bottom: 0.85rem;">How the 9-Point Structural URL Forensics Engine Works</h2>
+        <p style="font-size: 1rem; color: #CBD5E1; line-height: 1.75; margin-bottom: 1.35rem;">
+          When a suspicious link arrives via text message, QR code, or email invoice, clicking it—even "just to see what the page looks like"—exposes your IP address, confirms your phone number or email is active, and can trigger credential-harvesting prompts. ScamShield Lab's local URL parser inspects the mathematical and syntactic structure of the address inside your browser tab with zero external transmission.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">1. '@' Authority Spoofing</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Detects links formatted like <code>https://chase.com@evil.xyz</code>. Modern browsers treat everything before <code>@</code> as an ignored username and silently navigate to the domain on the right.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">2. Punycode &amp; IDN Homoglyphs</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Flags internationalized domains starting with <code>xn--</code> or non-ASCII Cyrillic/Greek lookalike letters designed to imitate trusted brands visually.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">3. 27-Brand Combo-Squatting</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Cross-checks both consumer brands (USPS, Chase, SunPass, IRS, Medicare, PayPal) and workplace platforms (Microsoft 365, DocuSign, Okta, Slack, Zoom) against their official root domains.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">4. Disposable High-Abuse TLDs</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Identifies bulk low-cost extensions heavily abused by smishing kits—including <code>.top</code>, <code>.xyz</code>, <code>.icu</code>, <code>.vip</code>, <code>.click</code>, <code>.cfd</code>, and <code>.sbs</code>.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">5. Masked URL Shorteners</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Alerts when a link hides behind <code>bit.ly</code>, <code>tinyurl.com</code>, <code>cutt.ly</code>, <code>rb.gy</code>, or <code>rebrand.ly</code> to evade SMS carrier filters and conceal the true landing page.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 1.15rem;">
+            <h3 style="font-size: 1.05rem; color: var(--color-primary); margin: 0 0 0.45rem;">6. Raw IP Hosts &amp; Chained Subdomains</h3>
+            <p style="font-size: 0.92rem; color: #CBD5E1; margin: 0; line-height: 1.6;">Catches direct IPv4/IPv6 servers, non-standard ports (such as <code>:8443</code>), unencrypted <code>http://</code> login paths, and deeply chained subdomains that push real root domains off mobile screens.</p>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <h2 style="font-size: 1.55rem; color: #F8FAFC; margin: 2rem 0 0.85rem;">How to Read a URL From Right to Left (Real vs. Spoofed)</h2>
+        <div style="overflow-x: auto; margin-bottom: 2rem;">
+          <table style="width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.92rem;">
+            <thead>
+              <tr style="background: rgba(30, 41, 59, 0.92); color: #F8FAFC; text-align: left;">
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Audience Context</th>
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Genuine Official Domain</th>
+                <th style="padding: 0.85rem 1rem; border-bottom: 1px solid rgba(148, 163, 184, 0.25);">Common Phishing Lookalike</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Personal: Parcel Tracking</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>tools.usps.com</code></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>usps-track-redelivery[.]top</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Personal: Bank Alert</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>secure.chase.com</code></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>chase.com@verify-desk[.]xyz</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><strong>Enterprise: Cloud Login</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>login.microsoftonline.com</code></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>login.microsoftonline.com.reset[.]icu</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem;"><strong>Enterprise: Contract Signature</strong></td>
+                <td style="padding: 0.8rem 1rem;"><code>na4.docusign.net</code></td>
+                <td style="padding: 0.8rem 1rem;"><code>bit.ly/docusign-urgent-wire</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Visible FAQ Section (Matches FAQPage JSON-LD) -->
+        <section class="guide-faq-section" aria-label="Frequently Asked Questions" style="margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+          <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Frequently Asked Questions</h2>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">Does checking a suspicious link here actually visit or open the scam website?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">No. The ScamShield Lab URL Checker parses the pasted text strictly inside your local browser memory using JavaScript. Zero outbound HTTP requests, DNS lookups, or page loads are made to the inspected link.</p>
+          </details>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">What does 'defanging' a phishing URL mean?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Defanging converts a live link such as https://usps-redelivery.top into a harmless text string like hxxps://usps-redelivery[.]top so you can safely paste it into an IT helpdesk ticket or family chat without anyone accidentally clicking it.</p>
+          </details>
+          <details style="background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem;" open>
+            <summary style="cursor: pointer; font-weight: 700; color: #F8FAFC; font-size: 1.02rem; line-height: 1.45;">Why can a phishing link show a real brand name like microsoftonline.com at the start?</summary>
+            <p style="margin: 0.65rem 0 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.65;">Attackers stack fake subdomains in front of a disposable root domain—such as login.microsoftonline.com.auth-reset.icu—or place a trusted brand before an @ symbol so mobile address bars hide the real destination domain on the far right.</p>
+          </details>
+        </section>
+
+        <!-- Related Defense Resources -->
+        <section aria-label="Related Defense Guides" style="margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2);">
+          <h2 style="font-size: 1.35rem; margin: 0 0 1rem; color: #F8FAFC;">Related Phishing &amp; Link Investigations</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+            <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem;">
+              <h3 style="font-size: 1rem; margin: 0 0 0.5rem;"><a href="/guide-usps-9205-text-scam" style="color: #F8FAFC; text-decoration: none;">USPS 9205 'Incomplete Address' Text Scam</a></h3>
+              <a href="/guide-usps-9205-text-scam" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Teardown &rarr;</a>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem;">
+              <h3 style="font-size: 1rem; margin: 0 0 0.5rem;"><a href="/guide-bec-wire-fraud" style="color: #F8FAFC; text-decoration: none;">Business Email Compromise &amp; Vendor Wire Fraud</a></h3>
+              <a href="/guide-bec-wire-fraud" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Playbook &rarr;</a>
+            </div>
+            <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 1.15rem;">
+              <h3 style="font-size: 1rem; margin: 0 0 0.5rem;"><a href="/guide-phishing" style="color: #F8FAFC; text-decoration: none;">Reverse-Proxy AiTM Phishing &amp; 2FA Bypasses</a></h3>
+              <a href="/guide-phishing" style="font-size: 0.85rem; font-weight: 700; color: var(--color-primary); text-decoration: none;">Read Investigation &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand-logo">
+            <img src="assets/images/logo.jpg" alt="ScamShield Lab Logo" class="brand-icon" width="32" height="32" loading="lazy" decoding="async">
+            <div class="brand-text-col">
+              <span class="brand-main-title" style="font-size: 1.15rem;">ScamShield<span class="brand-lab-accent">Lab</span></span>
+              <span class="brand-sub-badge">AI FORENSIC ANALYZER</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Independent global public cyber defense platform delivering zero-storage heuristic threat analysis and research-backed scam education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Defense Tools</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/#analyzer">AI Message &amp; Email Scanner</a></li>
+            <li><a href="/url-checker">Suspicious URL &amp; Link Checker</a></li>
+            <li><a href="/guides">Personal &amp; Enterprise Guides</a></li>
+            <li><a href="/quiz">Spot the Fake Quiz</a></li>
+            <li><a href="/family-safe-word">Family Safe Word Kit</a></li>
+            <li><a href="/incident-response">Emergency Incident Playbook</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Top Phishing Guides</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/guide-phishing">Reverse-Proxy AiTM Phishing</a></li>
+            <li><a href="/guide-quishing">QR Code Phishing (Quishing)</a></li>
+            <li><a href="/guide-usps-9205-text-scam">USPS 9205 Text Teardown</a></li>
+            <li><a href="/guide-bec-wire-fraud">BEC &amp; Vendor Wire Fraud</a></li>
+            <li><a href="/guide-bank-impersonation">Bank Fraud Impersonation</a></li>
+            <li><a href="/guide-sim-swapping">SIM Swapping Defense</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Legal &amp; Trust</h4>
+          <ul class="footer-nav-list">
+            <li><a href="/about">About ScamShield Lab</a></li>
+            <li><a href="/editorial-policy">Editorial Standards &amp; E-E-A-T</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href=".well-known/security.txt">Security.txt (RFC 9116)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>&copy; 2026 ScamShield Lab - AI Forensic Analyzer. All rights reserved. Built for global public cyber defense.</div>
+        <div>
+          <span>Zero-Trust Protocol Active</span> &bull;
+          <a href="/privacy" style="color: var(--text-faint);">Privacy</a> &bull;
+          <a href="/terms" style="color: var(--text-faint);">Terms &amp; Disclosures</a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Notice &amp; Non-Affiliation:</strong> ScamShield Lab - AI Forensic Analyzer (scamshieldlab.com) is an independent cybersecurity awareness and educational platform. It is not affiliated with, sponsored by, or connected to the Government of Singapore, GovTech Singapore, the National Crime Prevention Council (NCPC), or the official Singapore mobile application at scamshield.gov.sg.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/threat-data.js?v=20261212-url-checker"></script>
+  <script src="js/app.js?v=20261212-url-checker"></script>
+</body>
+</html>
