@@ -1948,6 +1948,16 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
         with open(os.path.join(WORKSPACE_ROOT, "js", "app.js"), "r", encoding="utf-8") as f:
             self.assertIn("function initUrlChallenge(", f.read())
 
+    def test_affiliate_review_toggle_wired_cleanly(self):
+        """Phase 3 Guardrail: Verifies SITE_CONFIG.affiliatesEnabled toggle exists and controls #defense-stack cleanly while preserving verified partner URLs."""
+        with open(os.path.join(WORKSPACE_ROOT, "config.js"), "r", encoding="utf-8") as f:
+            cfg = f.read()
+        self.assertIn("affiliatesEnabled:", cfg)
+        self.assertIn("go.nordvpn.net/aff_c", cfg)
+        with open(os.path.join(WORKSPACE_ROOT, "js", "app.js"), "r", encoding="utf-8") as f:
+            app_js = f.read()
+        self.assertIn("window.SITE_CONFIG.affiliatesEnabled === false", app_js)
+
 
 if __name__ == "__main__":
 

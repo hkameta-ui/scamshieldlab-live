@@ -18,7 +18,8 @@ window.SITE_CONFIG = {
   },
 
   // --- CYBERSECURITY AFFILIATE MONETIZATION (HIGH PAYOUT COMMISSIONS) ---
-  // Replace these with your referral URLs from CJ Affiliate, ShareASale, Impact, or direct partner programs
+  // Pure Educational Review Toggle: set to true immediately after AdSense flips to 'Ready'
+  affiliatesEnabled: false,
   affiliates: {
     googleWorkspace: {
       name: "Google Workspace with Gemini",
