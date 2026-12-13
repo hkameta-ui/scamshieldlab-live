@@ -861,7 +861,9 @@ function initAnalyzer() {
 
     // Contextual Active Defense Recommendation (Nord Security Verified Partner Integration)
     const defenseRecBox = document.getElementById("analyzerDefenseRecommendation");
-    if (defenseRecBox) {
+    if (defenseRecBox && window.SITE_CONFIG && window.SITE_CONFIG.affiliatesEnabled === false) {
+      defenseRecBox.style.display = "none";
+    } else if (defenseRecBox) {
       const lowerText = (inputEl ? inputEl.value : "").toLowerCase();
       const hasUrlOrPhish = data.score >= 30 || lowerText.includes("http") || lowerText.includes(".com") || lowerText.includes(".org") || lowerText.includes(".net") || lowerText.includes(".top") || lowerText.includes(".xyz") || lowerText.includes("toll") || lowerText.includes("link") || lowerText.includes("click");
       const hasCredentialRisk = lowerText.includes("password") || lowerText.includes("passcode") || lowerText.includes("pin") || lowerText.includes("otp") || lowerText.includes("code") || lowerText.includes("voice") || lowerText.includes("grand") || lowerText.includes("arrest");
@@ -1323,7 +1325,7 @@ function initQuiz() {
         <p class="final-guidance">${escapeHtml(guidance)}</p>
 
         <div class="action-buttons-group" style="margin-top: 1.5rem;">
-          <a href="#defense-stack" class="btn btn-primary">Review Recommended Protection Stack</a>
+          <a href="${window.SITE_CONFIG && window.SITE_CONFIG.affiliatesEnabled === false ? '/guides' : '#defense-stack'}" class="btn btn-primary">${window.SITE_CONFIG && window.SITE_CONFIG.affiliatesEnabled === false ? 'Explore Threat Defense Guides' : 'Review Recommended Protection Stack'}</a>
           <button type="button" id="restartQuizBtn" class="btn btn-secondary">Retake Assessment</button>
         </div>
       </div>
@@ -1416,8 +1418,14 @@ function initIncidentPlaybook() {
    6. Cybersecurity Affiliate Defense Stack
    ========================================================================== */
 function initAffiliateCards() {
+  const section = document.getElementById("defense-stack");
   const container = document.getElementById("affiliateCardsRow");
-  if (!container || !window.SITE_CONFIG || !window.SITE_CONFIG.affiliates) return;
+  if (!window.SITE_CONFIG || window.SITE_CONFIG.affiliatesEnabled === false) {
+    if (section) section.style.display = "none";
+    return;
+  }
+  if (section) section.style.display = "";
+  if (!container || !window.SITE_CONFIG.affiliates) return;
 
   const affs = window.SITE_CONFIG.affiliates;
   const cardsHtml = Object.keys(affs).map(key => {
