@@ -1930,6 +1930,26 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
         words = re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", m.group(1)))
         self.assertGreaterEqual(len(words), 600, f"url-checker.html <main> has {len(words)} words (min 600)")
 
+    def test_printable_defense_card_pdfs_exist_and_linked(self):
+        """Verifies both printable 1-page PDF defense cards exist in assets/downloads/ and are linked from existing pages."""
+        fam_pdf = os.path.join(WORKSPACE_ROOT, "assets", "downloads", "scamshield-family-fridge-card.pdf")
+        ap_pdf = os.path.join(WORKSPACE_ROOT, "assets", "downloads", "scamshield-ap-wire-desk-card.pdf")
+        self.assertTrue(os.path.isfile(fam_pdf) and os.path.getsize(fam_pdf) > 50000, "Family Fridge Card PDF missing or empty")
+        self.assertTrue(os.path.isfile(ap_pdf) and os.path.getsize(ap_pdf) > 50000, "AP Wire Desk Card PDF missing or empty")
+        with open(os.path.join(WORKSPACE_ROOT, "family-safe-word.html"), "r", encoding="utf-8") as f:
+            self.assertIn("scamshield-family-fridge-card.pdf", f.read())
+        with open(os.path.join(WORKSPACE_ROOT, "guide-bec-wire-fraud.html"), "r", encoding="utf-8") as f:
+            self.assertIn("scamshield-ap-wire-desk-card.pdf", f.read())
+
+    def test_interactive_url_challenge_wired_on_url_checker(self):
+        """Verifies the 5-round Spot the Phishing Link Challenge UI and JS controller on url-checker.html."""
+        with open(os.path.join(WORKSPACE_ROOT, "url-checker.html"), "r", encoding="utf-8") as f:
+            txt = f.read()
+        for elem_id in ("urlChallengeSection", "urlChallengeStage", "btnChooseSafe", "btnChooseScam", "btnCopyChallengeScore"):
+            self.assertIn(f'id="{elem_id}"', txt, f"url-checker.html missing #{elem_id}")
+        with open(os.path.join(WORKSPACE_ROOT, "js", "app.js"), "r", encoding="utf-8") as f:
+            self.assertIn("function initUrlChallenge(", f.read())
+
 
 if __name__ == "__main__":
 
