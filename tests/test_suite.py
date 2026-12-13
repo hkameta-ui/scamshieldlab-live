@@ -1063,14 +1063,12 @@ class TestSecurityClaimsAndResearchCitations(unittest.TestCase):
             self.assertIn("Last Updated: November 2026", content, f"Missing last updated date in {h}")
 
     def test_cache_invalidation_headers_configured(self):
-        """Rule 1 & Caching: Ensures Cloudflare _headers file enforces zero-stale HTML cache."""
+        """Rule 1 & Caching: Ensures Cloudflare _headers file balances instant revalidation (max-age=0, must-revalidate) with fast edge LCP caching (s-maxage=300) and immutable static assets."""
         headers_path = os.path.join(WORKSPACE_ROOT, "_headers")
         self.assertTrue(os.path.exists(headers_path), "Missing Cloudflare _headers configuration file")
         with open(headers_path, "r", encoding="utf-8") as f:
             headers_content = f.read()
-        self.assertIn("Cache-Control: no-cache, no-store, must-revalidate", headers_content)
-        self.assertIn("Pragma: no-cache", headers_content)
-        self.assertIn("Expires: 0", headers_content)
+        self.assertIn("Cache-Control: public, max-age=0, s-maxage=300, must-revalidate", headers_content)
         self.assertIn("immutable", headers_content)
 
     def test_html_files_contain_cache_control_meta_tags(self):
