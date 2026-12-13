@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTicker();
   initAnalyzer();
   initUrlInspector();
+  initUrlChallenge();
   initGuidesFilter();
   initThreatRadar();
   initQuiz();
@@ -2043,4 +2044,169 @@ function initGuidesFilter() {
   if (searchInput) {
     searchInput.addEventListener("input", applyGuideFilters);
   }
+}
+
+/* ==========================================================================
+   Interactive 5-Round "Spot the Phishing Link" Speed Challenge (/url-checker)
+   ========================================================================== */
+function initUrlChallenge() {
+  const stage = document.getElementById("urlChallengeStage");
+  const summary = document.getElementById("urlChallengeSummary");
+  const progressEl = document.getElementById("urlChallengeProgress");
+  const badgeEl = document.getElementById("challengeAudienceBadge");
+  const scenarioEl = document.getElementById("challengeScenarioText");
+  const urlEl = document.getElementById("challengeUrlDisplay");
+  const btnSafe = document.getElementById("btnChooseSafe");
+  const btnScam = document.getElementById("btnChooseScam");
+  const feedbackBox = document.getElementById("challengeFeedbackBox");
+  const feedbackTitle = document.getElementById("challengeFeedbackTitle");
+  const feedbackText = document.getElementById("challengeFeedbackText");
+  const btnNext = document.getElementById("btnChallengeNext");
+  const finalTitle = document.getElementById("challengeFinalTitle");
+  const finalDesc = document.getElementById("challengeFinalDesc");
+  const btnCopy = document.getElementById("btnCopyChallengeScore");
+  const btnRestart = document.getElementById("btnRestartChallenge");
+  const copyToast = document.getElementById("challengeCopyToast");
+
+  if (!stage || !urlEl || !btnSafe || !btnScam) return;
+
+  const ROUNDS = [
+    {
+      audience: "Personal & Family",
+      badgeClass: "personal",
+      scenario: "Scenario: Incoming SMS claiming parcel #9205 needs address confirmation",
+      url: "https://usps-redelivery-fee.top/track?id=920589",
+      answer: "scam",
+      reason: "Phishing Scam: Official USPS links always end in usps.com. Here the true root domain is a disposable .top clone ('usps-redelivery-fee.top')."
+    },
+    {
+      audience: "Personal & Family",
+      badgeClass: "personal",
+      scenario: "Scenario: Tracking link opened directly from a retail order confirmation",
+      url: "https://tools.usps.com/go/TrackConfirmAction",
+      answer: "safe",
+      reason: "Legitimate Link: Reading right-to-left before the first '/', the registered root domain is 'usps.com' with the official 'tools.' subdomain."
+    },
+    {
+      audience: "Enterprise & Workplace",
+      badgeClass: "enterprise",
+      scenario: "Scenario: Urgent IT email claiming your Microsoft 365 session expired",
+      url: "https://login.microsoftonline.com.auth-reset.icu/oauth2",
+      answer: "scam",
+      reason: "Phishing Scam: Attackers stacked 'login.microsoftonline.com' as fake subdomains. Your browser actually connects to the root domain on the far right: 'auth-reset.icu'."
+    },
+    {
+      audience: "Personal & Enterprise",
+      badgeClass: "both",
+      scenario: "Scenario: Bank fraud alert text asking you to cancel a $3,450 wire",
+      url: "https://chase.com@secure-verify-desk.xyz/login",
+      answer: "scam",
+      reason: "Phishing Scam: '@' authority spoofing! Browsers ignore everything before '@' (chase.com) and navigate straight to 'secure-verify-desk.xyz'."
+    },
+    {
+      audience: "Personal & Enterprise",
+      badgeClass: "both",
+      scenario: "Scenario: Invoice receipt email linking to a PayPal dispute portal",
+      url: "https://xn--pypal-4ve.com/signin/verify",
+      answer: "scam",
+      reason: "Phishing Scam: Punycode ('xn--') indicates an Internationalized Domain Name (IDN) homoglyph substituting non-ASCII lookalike characters to imitate PayPal."
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let locked = false;
+
+  function renderRound() {
+    const r = ROUNDS[idx];
+    locked = false;
+    stage.hidden = false;
+    if (summary) summary.hidden = true;
+    if (feedbackBox) feedbackBox.hidden = true;
+    if (progressEl) progressEl.textContent = `Round ${idx + 1} of ${ROUNDS.length} • Score: ${score}`;
+    if (badgeEl) {
+      badgeEl.textContent = r.audience;
+      badgeEl.className = `audience-badge ${r.badgeClass}`;
+    }
+    if (scenarioEl) scenarioEl.textContent = r.scenario;
+    urlEl.textContent = r.url;
+    btnSafe.disabled = false;
+    btnScam.disabled = false;
+    if (btnNext) btnNext.textContent = idx === ROUNDS.length - 1 ? "See Final Score →" : "Next Round →";
+  }
+
+  function handleChoice(choice) {
+    if (locked) return;
+    locked = true;
+    btnSafe.disabled = true;
+    btnScam.disabled = true;
+
+    const r = ROUNDS[idx];
+    const correct = choice === r.answer;
+    if (correct) score += 1;
+
+    if (progressEl) progressEl.textContent = `Round ${idx + 1} of ${ROUNDS.length} • Score: ${score}`;
+    if (feedbackBox && feedbackTitle && feedbackText) {
+      feedbackBox.className = `challenge-feedback-box ${correct ? "is-correct" : "is-wrong"}`;
+      feedbackTitle.textContent = correct ? "✅ Correct! Sharp Eye." : "❌ Watch Out — Here's the Catch:";
+      feedbackText.textContent = r.reason;
+      feedbackBox.hidden = false;
+    }
+  }
+
+  function showSummary() {
+    stage.hidden = true;
+    if (!summary) return;
+    let tier = "Cyber Apprentice";
+    let desc = "Keep practicing right-to-left domain reading — scammers rely on speed and distraction.";
+    if (score === 5) {
+      tier = "Elite Phishing Spotter";
+      desc = "Perfect 5/5! You caught every lookalike domain, @-spoof, subdomain stack, and Punycode trick.";
+    } else if (score >= 4) {
+      tier = "Strong Cyber Defender";
+      desc = "Great score! Share this 60-second challenge with family or coworkers to see if they can beat you.";
+    }
+    if (finalTitle) finalTitle.textContent = `${score} / ${ROUNDS.length} • ${tier}`;
+    if (finalDesc) finalDesc.textContent = desc;
+    if (copyToast) copyToast.style.display = "none";
+    summary.hidden = false;
+  }
+
+  btnSafe.addEventListener("click", () => handleChoice("safe"));
+  btnScam.addEventListener("click", () => handleChoice("scam"));
+
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      if (idx + 1 < ROUNDS.length) {
+        idx += 1;
+        renderRound();
+      } else {
+        showSummary();
+      }
+    });
+  }
+
+  if (btnRestart) {
+    btnRestart.addEventListener("click", () => {
+      idx = 0;
+      score = 0;
+      renderRound();
+    });
+  }
+
+  if (btnCopy) {
+    btnCopy.addEventListener("click", async () => {
+      const shareTxt = `🛡️ I scored ${score}/${ROUNDS.length} on the ScamShield Lab Phishing Link Challenge! Can you spot fake USPS, Chase & Microsoft 365 links? Test yourself free: https://scamshieldlab.com/url-checker`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareTxt);
+        }
+        if (copyToast) copyToast.style.display = "block";
+      } catch (e) {
+        if (copyToast) copyToast.style.display = "block";
+      }
+    });
+  }
+
+  renderRound();
 }
