@@ -1958,6 +1958,13 @@ class TestAdSenseEditorialDepthAndYMYLMandate(unittest.TestCase):
             app_js = f.read()
         self.assertIn("window.SITE_CONFIG.affiliatesEnabled === false", app_js)
 
+    def test_url_checker_linked_sitewide_for_internal_pagerank(self):
+        """SEO Internal Link Equity Guardrail: Every published page must link to /url-checker."""
+        for fname in PUBLISHED_HTML_FILES:
+            with open(os.path.join(WORKSPACE_ROOT, fname), "r", encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn('href="/url-checker"', txt, f"{fname} missing internal link to /url-checker")
+
 
 if __name__ == "__main__":
 
