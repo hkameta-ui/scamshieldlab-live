@@ -788,8 +788,10 @@ class TestAboveTheFoldTrustAndLiveDemo(unittest.TestCase):
             self.css = f.read()
 
     def test_hero_non_affiliation_disclaimer(self):
-        """Ensures immediate 5-second credibility with prominent Singapore non-affiliation notice in hero."""
+        """Ensures clean brand-first Independent Global Lab badge in hero with zero outbound scamshield.gov.sg link, while preserving plain-text legal disclaimer in footer."""
         self.assertIn("hero-disclaimer-pill", self.index_html)
+        self.assertIn("Independent Global Research Lab", self.index_html)
+        self.assertNotIn('href="https://www.scamshield.gov.sg', self.index_html)
         self.assertIn("scamshield.gov.sg", self.index_html)
         self.assertIn(".hero-disclaimer-pill", self.css)
 
